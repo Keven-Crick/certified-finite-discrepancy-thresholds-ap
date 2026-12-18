@@ -2,6 +2,14 @@
 
 All notable changes to *Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions* (Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106)).
 
+## [1.2.1] - 2026-12-18
+
+### Fixed
+- **Honest verdict split in `repro/verify_all.py`:** Replaced `PASS_FULL_REPLAY` with `PASS_DIRECT_REPLAY_AND_CNC_MANIFEST_ATTESTED` (with explicit `direct_lrat_replay_performed: true`, `cnc_manifest_attested_only: true`, `cnc_lrat_replay_performed: false`) so `verify_all.py` never claims live LRAT replay of the 3 cube-and-conquer proofs whose `10.96 GB` raw LRAT streams were `cake_lpr`-verified during generation and are not shipped.
+- **Strict distinct-ID & exact-coverage checks on all 3 CnC manifests (`n10_4_exact`, `n7_5_exact`, `n109_rigidity`):** Enforces exact `0..N-1` ID coverage (`0..255`, `0..4159`, `0..2079`), zero duplicate IDs, zero SAT/unresolved rows, valid 64-hex `cnf_sha256`/`lrat_sha256`, positive `lrat_bytes`, and 100% `s VERIFIED UNSAT` verdicts (exiting `1` on any defect).
+- **Live Lean `4.37.0` compilation of all 4 pure-core modules:** `--lean` now live-compiles `Erdos176CertKit.lean` (`33` thms) + `N75OrbitCert.lean` (`3` thms) + `N109SymmCert.lean` (`3` thms) (`~6 s`), and `--lean --lean-all` compiles all 4 modules including `LowerBoundCerts.lean` (`49 / 49` theorems).
+- **Clarified `README.md`:** Explicitly states that the `10.96 GB` raw CnC LRAT streams were verified by `cake_lpr` during generation and are not shipped (while all base CNFs and per-case SHA/verdict manifests are shipped in `doi6-v1.2.0-cnc-cert-manifests.tar.xz`).
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

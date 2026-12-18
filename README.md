@@ -1,7 +1,7 @@
 # Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions
 
 - **Author:** Keven Crick (Independent Researcher, `kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
-- **Version:** `v1.2.0` (December 2026; Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106); supersedes `v1.1.0` [10.5281/zenodo.25376330](https://doi.org/10.5281/zenodo.25376330) and `v1.0.0` [10.5281/zenodo.25375107](https://doi.org/10.5281/zenodo.25375107); see `CHANGELOG.md`)
+- **Version:** `v1.2.1` (December 2026; Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106); corrective verifier hardening over `v1.2.0` [10.5281/zenodo.25378305](https://doi.org/10.5281/zenodo.25378305), `v1.1.0` [10.5281/zenodo.25376330](https://doi.org/10.5281/zenodo.25376330), and `v1.0.0` [10.5281/zenodo.25375107](https://doi.org/10.5281/zenodo.25375107); scientific results unchanged; see `CHANGELOG.md`)
 - **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`, see `LICENSE`)
 - **Manuscript:** `latex/main.pdf` (sources in `latex/main.tex`, `latex/references.bib`, `latex/main.bbl`)
 - **Verification Kit:** `repro/` — machine-checkable avoiding witnesses, pure-core Lean `4.37.0` formalizations (`49` verified theorems across `4` modules, standard axioms only, zero Mathlib), `cake_lpr` UNSAT proof manifests, and fail-closed zero-dependency Python 3 verifier (`repro/verify_all.py`) covering **8 certified exact thresholds**, a separately scoped **machine-certified `n = 109` 96-template rigidity theorem (`k = 7, l = 5`)**, and **8 verified lower bounds**.
@@ -21,7 +21,7 @@
 
 ## 2. Complete Verified Results Table
 
-**Strict Scope Boundary:** $N(7, 5) = N(7, 4) = 176$ is promoted to a certified exact threshold in `v1.2.0` (`4,160 / 4,160` even-dihedral orbit cases `cake_lpr s VERIFIED UNSAT`, `2.52 GB` LRAT, `0.192` CPU-h, Lean `N75OrbitCert.lean`), alongside the separately scoped machine-certified **`n = 109` 96-template rigidity theorem** (Section 2B). The exact value $N(12, 4) = 145$ is **not** claimed in `v1.2.0`; only its verified avoiding witness ($N(12, 4) \ge 145$) is included (`upper bound unverified`).
+**Strict Scope Boundary:** $N(7, 5) = N(7, 4) = 176$ is a certified exact threshold (`4,160 / 4,160` even-dihedral orbit cases `cake_lpr s VERIFIED UNSAT`, `2.52 GB` LRAT, `0.192` CPU-h, Lean `N75OrbitCert.lean`), alongside the separately scoped machine-certified **`n = 109` 96-template rigidity theorem** (Section 2B). The exact value $N(12, 4) = 145$ is **not** claimed; only its verified avoiding witness ($N(12, 4) \ge 145$) is included (`upper bound unverified`). `v1.2.1` hardens `repro/verify_all.py` without changing any scientific result (see `CHANGELOG.md`).
 
 ### 2A. Certified Exact Thresholds (8 Values)
 
@@ -62,10 +62,11 @@
 ```sh
 sha256sum --strict -c SHA256SUMS
 (cd repro && sha256sum --strict -c SHA256SUMS)
-python3 -IB repro/verify_all.py                      # emits verdict: "PASS_WITNESS_ONLY"
+python3 -IB repro/verify_all.py                      # emits verdict: "PASS_WITNESS_ONLY" (direct_lrat_replay_performed: false, cnc_lrat_replay_performed: false)
 python3 -IB repro/verify_all.py --artifacts-dir ... --cake-lpr ... --lean ... --lean-all
+# emits verdict: "PASS_DIRECT_REPLAY_AND_CNC_MANIFEST_ATTESTED" (12/12 direct LRAT pairs replayed; 3/3 CnC manifests 0..N-1 attested; 4/4 Lean modules live-compiled)
 ```
 
 Direct compressed release assets (not shipped inside the lightweight source tree):
-- `doi6-v1.0.0-unsat-proofs.tar.xz` (`31.90 MB`, SHA-256 `d8ab7c77…`): all 24 dual-encoding `.cnf`/`.lrat` proof files (`n6_4`, `n8_4`, `fap3`, `fap4`, `asym1_4`, `sqfree_c2`).
-- `doi6-v1.2.0-cnc-cert-manifests.tar.xz` (`0.63 MB`, SHA-256 `05be60e2…`): base CNFs and full per-cube/per-case `cake_lpr` SHA-256 manifests for `n10_4_exact`, `n7_5_exact`, and `n109_rigidity`.
+- `doi6-v1.0.0-unsat-proofs.tar.xz` (`31.90 MB`, SHA-256 `d8ab7c77…`): all 24 dual-encoding `.cnf`/`.lrat` proof files (`n6_4`, `n8_4`, `fap3`, `fap4`, `asym1_4`, `sqfree_c2`), live-replayed by `cake_lpr`.
+- `doi6-v1.2.0-cnc-cert-manifests.tar.xz` (`0.63 MB`, SHA-256 `05be60e2…`): base CNFs and full per-cube/per-case `cake_lpr` SHA-256 manifests for `n10_4_exact` (`0..255`), `n7_5_exact` (`0..4159`), and `n109_rigidity` (`0..2079`). **Raw CnC LRAT disclosure:** The `10.96 GB` raw cube-and-conquer LRAT streams (`7.31 GB` + `2.52 GB` + `1.13 GB`) were verified by `cake_lpr` during generation and are not shipped in the release bundle (available on request; `verify_all.py` therefore reports `cnc_lrat_replay_performed: false` and never claims full CnC LRAT replay).
