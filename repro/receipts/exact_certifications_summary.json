@@ -109,6 +109,43 @@
     },
     {
       "archive_status": "archived",
+      "archive_subdir": "n10_4_exact",
+      "cnc_proof_summary": {
+        "base_cnf_sha256": "59b4854683ce07b4e4663bc0212f2e0ef4954a36bea5233b86622590695253ef",
+        "cake_lpr_verdict": "s VERIFIED UNSAT (256/256 cubes)",
+        "cubes_verified_unsat": 256,
+        "depth": 8,
+        "encoder": "shared_totalizer",
+        "proof_checker": "cake_lpr (HOL4/CakeML)",
+        "root_split_vars": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "solver": "cadical 3.1.1",
+        "sym_mode": "sign_x1",
+        "total_cake_lpr_s": 486.355964,
+        "total_cpu_hours": 0.596328,
+        "total_lrat_bytes": 7312920812,
+        "total_solver_s": 1660.423812
+      },
+      "convention": "first_unsat",
+      "exact_value": 102,
+      "id": "N_10_4",
+      "label": "N(10, 4) = N(10, 3) = 102",
+      "track": "A",
+      "unsat_N": 102,
+      "witness_N": 101,
+      "witness_file": "repro/witnesses/track_a_lb_k10_l4_N101.txt",
+      "witness_sha256": "f5b569d38797b7604b2ea6be24793c0eec6a3af4a91ea2a5dd270bbcc38e40a3"
+    },
+    {
+      "archive_status": "archived",
       "archive_subdir": "fap3",
       "convention": "max_avoiding",
       "dual_unsat_proofs": {
@@ -323,5 +360,5 @@
     }
   ],
   "orcid": "0009-0005-1705-5205",
-  "schema": "erdos176.exact_certifications_summary.v1.0.0"
+  "schema": "erdos176.exact_certifications_summary.v1.1.0"
 }

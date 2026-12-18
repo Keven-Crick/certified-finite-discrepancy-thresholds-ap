@@ -18,6 +18,12 @@
       "var_nonhom_ap_N61_order.cnf": "df775dd8944faa0120d7b935addcae6d19d1cb61e807623d5746efafe0ca5366",
       "var_nonhom_ap_N61_order.lrat": "5d91da324e2b4466f43689b688bb5b551e20068d1c6b2d54ce07e8ecd75ec86e"
     },
+    "n10_4_exact": {
+      "e176_k10_l4_N102_shared_totalizer_sign_x1.cnf": "59b4854683ce07b4e4663bc0212f2e0ef4954a36bea5233b86622590695253ef",
+      "full_cert_readout_r2.json": "7ad262178326dbe81edc87ccb8f07d4e615a1633b52d2cd28dbd751ad48b3d4f",
+      "n10_4_exact_manifest.json": "226e05e082b7faf336d527268114f68058803055dbec4c409fed0e213cf3043d",
+      "witness_k10_l4_N101.txt": "72fa3c83408e93401a961a7613a0a48271ac09b5e3e4b118ae22fd6748409054"
+    },
     "n6_4": {
       "e176_k6_l4_N42_seqcount.cnf": "829a36e522ee0c943bb4efb3345f51d15d1573b37a8fa17597c0551f90e43c9f",
       "e176_k6_l4_N42_seqcount.lrat": "bb23ee2017a2212c5b7c780bc08da139330b1738ab54528faf74489a4678c1c8",
@@ -37,6 +43,19 @@
       "var_sqfree_cms_N330_order.lrat": "59f6cafc95a8b0cc97d416ee1db93c721719ffdbf2fc76c34a0bce4c45e1b68c"
     }
   },
+  "compressed_release_asset": {
+    "covers": [
+      "n6_4",
+      "n8_4",
+      "fap3",
+      "fap4",
+      "asym1_4",
+      "sqfree_c2"
+    ],
+    "file": "doi6-v1.0.0-unsat-proofs.tar.xz",
+    "sha256": "d8ab7c77e1af9ee9bb34138d53fdacd3004f2183b6d36d2e5f4760561210bd7e",
+    "size_bytes": 31896000
+  },
   "note": "Large CNF and LRAT UNSAT proof files are stored outside the lightweight source bundle and verified by SHA-256 + cake_lpr when --artifacts-dir and --cake-lpr are supplied to repro/verify_all.py.",
-  "schema": "erdos176.artifacts_manifest.v1.0.0"
+  "schema": "erdos176.artifacts_manifest.v1.1.0"
 }

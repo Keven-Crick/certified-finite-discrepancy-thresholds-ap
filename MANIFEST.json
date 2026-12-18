@@ -1,5 +1,6 @@
 {
   "author": "Keven Crick",
+  "concept_doi": "10.5281/zenodo.25375106",
   "conventions": {
     "track_a_first_unsat": "N(k, l) is the least positive integer N such that every {+1, -1}-coloring of {1..N} contains a k-term AP with |sum| >= l. Exact value V has an avoiding witness of length V-1 and dual UNSAT proof at V. Lower bound N(k, l) >= L+1 has an avoiding witness of length L.",
     "track_c_max_avoiding": "f_AP(C), f(a, b), and f_{mu^2}(C) denote the largest positive integer V admitting an avoiding sequence on {1..V}. Exact value V has an avoiding witness of length V and dual UNSAT proof at V+1."
@@ -70,6 +71,34 @@
       "witness_file": "repro/witnesses/track_a_exact_k8_l4_N65.txt",
       "witness_length": 65,
       "witness_sha256": "f7eb2181be8ccfa14a3a6d92dfc6584a3fd15a0dbc527659cea9e51ef0a195f6"
+    },
+    {
+      "archive_subdir": "n10_4_exact",
+      "base_cnf_file": "e176_k10_l4_N102_shared_totalizer_sign_x1.cnf",
+      "base_cnf_sha256": "59b4854683ce07b4e4663bc0212f2e0ef4954a36bea5233b86622590695253ef",
+      "convention": "first_unsat",
+      "cube_manifest_file": "n10_4_exact_manifest.json",
+      "cube_manifest_sha256": "226e05e082b7faf336d527268114f68058803055dbec4c409fed0e213cf3043d",
+      "exact_value": 102,
+      "id": "N_10_4",
+      "independent_verification": "256-cube shared_totalizer CaDiCaL 3.1.1 LRAT + cake_lpr (7.31 GB LRAT); Python + Lean 4.37.0",
+      "label": "N(10, 4) = N(10, 3) = 102",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_10_4_ge_102",
+      "mode": "erdos176",
+      "params": {
+        "k": 10,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "proof_type": "cnc_256_cubes",
+      "total_cpu_hours": 0.596328,
+      "total_cubes_verified_unsat": 256,
+      "total_lrat_bytes": 7312920812,
+      "unsat_N": 102,
+      "unsat_certificates": {},
+      "witness_file": "repro/witnesses/track_a_lb_k10_l4_N101.txt",
+      "witness_length": 101,
+      "witness_sha256": "f5b569d38797b7604b2ea6be24793c0eec6a3af4a91ea2a5dd270bbcc38e40a3"
     },
     {
       "archive_subdir": "fap3",
@@ -242,24 +271,6 @@
     },
     {
       "convention": "first_unsat",
-      "id": "LB_N_10_4",
-      "independent_verification": "Python + Lean 4.37.0",
-      "label": "N(10, 4) = N(10, 3) >= 102",
-      "lean_theorem": "Erdos176LowerBounds.witness_N_10_4_ge_102",
-      "lower_bound": 102,
-      "mode": "erdos176",
-      "note": "Lower bound only; exact N(10, 4) = 102 is NOT claimed without independent LRAT/cake_lpr replay.",
-      "params": {
-        "k": 10,
-        "l": 4
-      },
-      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
-      "witness_file": "repro/witnesses/track_a_lb_k10_l4_N101.txt",
-      "witness_length": 101,
-      "witness_sha256": "f5b569d38797b7604b2ea6be24793c0eec6a3af4a91ea2a5dd270bbcc38e40a3"
-    },
-    {
-      "convention": "first_unsat",
       "id": "LB_N_12_4",
       "independent_verification": "Python + Lean 4.37.0",
       "label": "N(12, 4) = N(12, 3) >= 145",
@@ -397,7 +408,8 @@
     }
   ],
   "orcid": "0009-0005-1705-5205",
-  "schema": "erdos176.verification-kit.v1.0.0",
+  "schema": "erdos176.verification-kit.v1.1.0",
+  "supersedes_doi": "10.5281/zenodo.25375107",
   "title": "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

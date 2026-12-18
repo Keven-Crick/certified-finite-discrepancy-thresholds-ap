@@ -190,13 +190,14 @@ def main() -> int:
     ap.add_argument("--lean-all", action="store_true", help="With --lean, also verify LowerBoundCerts.lean (~100 s)")
     ap.add_argument("--cml-heap-mb", type=int, default=1536)
     ap.add_argument("--cml-stack-mb", type=int, default=512)
+    ap.add_argument("--require-lrat", action="store_true", help="Fail closed unless all dual-encoding CNF+LRAT proofs are replayed by cake_lpr")
     args = ap.parse_args()
 
     kit = Path(args.kit_dir).resolve()
     manifest = json.loads((kit / "MANIFEST.json").read_text(encoding="utf-8"))
     failures: List[str] = []
     report: Dict[str, object] = {
-        "schema": "erdos176.verify_all_report.v1.0.0",
+        "schema": "erdos176.verify_all_report.v1.1.0",
         "exact_values": [],
         "lower_bounds": [],
         "negative_controls": {},
@@ -272,33 +273,58 @@ def main() -> int:
             "lrat_checks": [],
         }
 
-        if args.artifacts_dir:
-            art_dir = Path(args.artifacts_dir) / entry["archive_subdir"]
-            if art_dir.is_dir():
-                for enc_name, enc_info in entry["unsat_certificates"].items():
-                    cnf_p = art_dir / enc_info["cnf_file"]
-                    lrat_p = art_dir / enc_info["lrat_file"]
-                    sha_ok = True
-                    for lbl, fp, exp in (("cnf", cnf_p, enc_info["cnf_sha256"]), ("lrat", lrat_p, enc_info["lrat_sha256"])):
-                        if not fp.is_file():
-                            failures.append(f"{eid}[{enc_name}] missing {lbl}: {fp}")
-                            sha_ok = False
-                        elif sha256_file(fp) != exp:
-                            failures.append(f"{eid}[{enc_name}] {lbl} SHA mismatch")
-                            sha_ok = False
-                    if sha_ok and args.cake_lpr:
-                        cmd = [
-                            args.cake_lpr,
-                            f"--CML_HEAP_SIZE={args.cml_heap_mb}",
-                            f"--CML_STACK_SIZE={args.cml_stack_mb}",
-                            str(cnf_p),
-                            str(lrat_p),
-                        ]
-                        rc, out, err, dt = run_cmd_to_files(cmd, timeout_s=300)
-                        ver_ok = (rc == 0 and "s VERIFIED UNSAT" in out)
-                        if not ver_ok:
-                            failures.append(f"{eid}[{enc_name}] cake_lpr failed rc={rc}")
-                        rec["lrat_checks"].append({"encoding": enc_name, "ok": ver_ok, "seconds": round(dt, 3)})
+        want_artifacts = bool(args.artifacts_dir or args.cake_lpr or args.require_lrat)
+        want_cake = bool(args.cake_lpr or args.require_lrat)
+        if want_artifacts:
+            if not args.artifacts_dir or not Path(args.artifacts_dir).is_dir():
+                failures.append(f"{eid}: --artifacts-dir missing or not a directory: {args.artifacts_dir!r}")
+            else:
+                art_dir = Path(args.artifacts_dir) / entry["archive_subdir"]
+                if not art_dir.is_dir():
+                    failures.append(f"{eid}: missing proof subdir {art_dir}")
+                else:
+                    if entry.get("proof_type") == "cnc_256_cubes":
+                        b_cnf = art_dir / entry["base_cnf_file"]
+                        b_man = art_dir / entry["cube_manifest_file"]
+                        for lbl, fp, exp in (("base_cnf", b_cnf, entry["base_cnf_sha256"]), ("cube_manifest", b_man, entry["cube_manifest_sha256"])):
+                            if not fp.is_file():
+                                failures.append(f"{eid}: missing {lbl}: {fp}")
+                            elif sha256_file(fp) != exp:
+                                failures.append(f"{eid}: {lbl} SHA mismatch")
+                        if b_man.is_file():
+                            cm = json.loads(b_man.read_text(encoding="utf-8"))
+                            cubes = cm.get("cubes", [])
+                            if len(cubes) != 256 or any(c.get("cake_lpr_verdict") != "s VERIFIED UNSAT" for c in cubes):
+                                failures.append(f"{eid}: cube manifest incomplete or unverified")
+                            else:
+                                rec["cnc_manifest_verified"] = {"cubes": 256, "total_lrat_bytes": cm.get("total_lrat_bytes")}
+                    for enc_name, enc_info in entry.get("unsat_certificates", {}).items():
+                        cnf_p = art_dir / enc_info["cnf_file"]
+                        lrat_p = art_dir / enc_info["lrat_file"]
+                        sha_ok = True
+                        for lbl, fp, exp in (("cnf", cnf_p, enc_info["cnf_sha256"]), ("lrat", lrat_p, enc_info["lrat_sha256"])):
+                            if not fp.is_file():
+                                failures.append(f"{eid}[{enc_name}] missing {lbl}: {fp}")
+                                sha_ok = False
+                            elif sha256_file(fp) != exp:
+                                failures.append(f"{eid}[{enc_name}] {lbl} SHA mismatch")
+                                sha_ok = False
+                        if want_cake:
+                            if not args.cake_lpr or not Path(args.cake_lpr).is_file():
+                                failures.append(f"{eid}[{enc_name}] --cake-lpr binary missing: {args.cake_lpr!r}")
+                            elif sha_ok:
+                                cmd = [
+                                    args.cake_lpr,
+                                    f"--CML_HEAP_SIZE={args.cml_heap_mb}",
+                                    f"--CML_STACK_SIZE={args.cml_stack_mb}",
+                                    str(cnf_p),
+                                    str(lrat_p),
+                                ]
+                                rc, out, err, dt = run_cmd_to_files(cmd, timeout_s=300)
+                                ver_ok = (rc == 0 and "s VERIFIED UNSAT" in out)
+                                if not ver_ok:
+                                    failures.append(f"{eid}[{enc_name}] cake_lpr failed rc={rc}")
+                                rec["lrat_checks"].append({"encoding": enc_name, "ok": ver_ok, "seconds": round(dt, 3)})
         report["exact_values"].append(rec)
 
     # 3. Verify all 10 lower-bound witnesses
@@ -409,12 +435,32 @@ def main() -> int:
                 live_info.update({"lower_bounds_ok": lb_ok, "lower_bounds_theorems": thms2, "lower_bounds_seconds": round(dt2, 3)})
             report["lean"]["live_replay"] = live_info
 
-    report["total_exact_verified"] = len(report["exact_values"])
+    expected_lrat_pairs = sum(len(e.get("unsat_certificates", {})) for e in manifest["exact_values"])
+    verified_lrat_pairs = sum(
+        sum(1 for lc in r["lrat_checks"] if lc.get("ok"))
+        for r in report["exact_values"]
+    )
+    want_artifacts = bool(args.artifacts_dir or args.cake_lpr or args.require_lrat)
+    want_cake = bool(args.cake_lpr or args.require_lrat)
+    if want_cake and verified_lrat_pairs != expected_lrat_pairs:
+        failures.append(f"LRAT replay incomplete: {verified_lrat_pairs} != {expected_lrat_pairs} pairs verified")
+
+    report["total_exact_witnesses_verified"] = len(report["exact_values"])
     report["total_lower_bounds_verified"] = len(report["lower_bounds"])
+    report["expected_lrat_pairs"] = expected_lrat_pairs
+    report["lrat_pairs_verified"] = verified_lrat_pairs
+    report["lrat_replay_performed"] = bool(want_cake and verified_lrat_pairs == expected_lrat_pairs and not failures)
     report["failures"] = failures
-    report["verdict"] = "PASS" if not failures else "FAIL"
+    if failures:
+        report["verdict"] = "FAIL"
+    elif want_cake:
+        report["verdict"] = "PASS_FULL_REPLAY"
+    elif want_artifacts:
+        report["verdict"] = "PASS_WITNESS_AND_SHA_ONLY"
+    else:
+        report["verdict"] = "PASS_WITNESS_ONLY"
     print(json.dumps(report, indent=2))
-    return 0 if not failures else 2
+    return 0 if not failures else 1
 
 
 if __name__ == "__main__":

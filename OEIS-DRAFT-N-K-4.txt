@@ -14,7 +14,7 @@ a(6)  = 42   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
 a(7) >= 176  (lower bound only: Lean 4.37.0 witness; N(7, 4) = N(7, 5) by parity)
 a(8)  = 66   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
 a(9) >= 154  (lower bound only: Lean 4.37.0 witness; N(9, 4) = N(9, 5) by parity)
-a(10) >= 102 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
+a(10) = 102  (exact: Lean 4.37.0 witness + 256-cube shared_totalizer cake_lpr LRAT UNSAT, 7.31 GB LRAT)
 a(11) >= 172 (lower bound only: Lean 4.37.0 witness; N(11, 4) = N(11, 5) by parity)
 a(12) >= 145 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
 a(14) >= 209 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
@@ -25,7 +25,7 @@ By parity of a signed sum of n terms in {-1, +1}:
 - For even n, a(n) = N(n, 3) = N(n, 4), since every even-length AP has even signed sum.
 - For odd n, a(n) = N(n, 4) = N(n, 5), since every odd-length AP has odd signed sum.
 - For n = 4 and n = 5, |sum| >= 4 forces a monochromatic progression, so a(4) = W(2, 4) = 35 and a(5) = W(2, 5) = 178 (A005346).
-Each certified exact value (a(6) = 42, a(8) = 66) is backed by an avoiding witness coloring of {1, ..., a(n)-1} verified in pure-core Lean 4.37.0 (standard axioms only) and dual-encoding (sequential counter + unary totalizer) pure-RUP LRAT UNSAT proofs verified by HOL4/CakeML cake_lpr.
+Certified exact values a(6) = 42 and a(8) = 66 are each backed by a pure-core Lean 4.37.0 avoiding witness (standard axioms only) and dual-encoding (sequential counter + unary totalizer) pure-RUP LRAT UNSAT proofs verified by HOL4/CakeML cake_lpr. Certified exact value a(10) = 102 is backed by a pure-core Lean 4.37.0 avoiding witness (N = 101) and an exhaustive 256-cube (depth 8, sign_x1 symmetry breaking) shared_totalizer CaDiCaL 3.1.1 LRAT UNSAT proof (7.31 GB LRAT) verified across all 256 leaves by cake_lpr and linked via Lean SplitTree.no_avoidsAP_of_all_leaves_unsat.
 
 LINKS:
 - T. F. Bloom, Erdős Problem #176, https://www.erdosproblems.com/176
