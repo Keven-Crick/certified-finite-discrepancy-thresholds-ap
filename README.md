@@ -1,5 +1,7 @@
 # Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25389578.svg)](https://doi.org/10.5281/zenodo.25389578) · **Zenodo (PDF + archive):** [10.5281/zenodo.25389578](https://zenodo.org/records/25389578) (Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106)) · **Writeup:** [kevencrick.com/p/certified-finite-discrepancy-thresholds-ap/](https://kevencrick.com/p/certified-finite-discrepancy-thresholds-ap/)
+
 - **Author:** Keven Crick (Independent Researcher, `kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
 - **Version:** `v1.2.2` (December 2026; Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106); corrective release over `v1.2.1` [10.5281/zenodo.25379995](https://doi.org/10.5281/zenodo.25379995) fixing the CnC manifest pins so `verify_all.py --artifacts-dir` passes on the published release assets, over `v1.2.0` [10.5281/zenodo.25378305](https://doi.org/10.5281/zenodo.25378305), `v1.1.0` [10.5281/zenodo.25376330](https://doi.org/10.5281/zenodo.25376330), and `v1.0.0` [10.5281/zenodo.25375107](https://doi.org/10.5281/zenodo.25375107); scientific results unchanged; see `CHANGELOG.md`)
 - **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`, see `LICENSE`)
