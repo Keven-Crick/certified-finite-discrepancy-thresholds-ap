@@ -2,6 +2,21 @@
 
 All notable changes to *Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions* (Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106)).
 
+## [1.2.2] - 2026-12-18
+
+### Fixed
+- **CnC manifest pins now match the published release asset `doi6-v1.2.0-cnc-cert-manifests.tar.xz` (`05be60e2…`):** In `v1.2.1`, `MANIFEST.json` and `repro/ARTIFACTS_MANIFEST.json` pinned manifest file names and SHA-256 digests (`n10_4_exact_manifest.json` `226e05e0…`, `n7_5_exact_manifest.json` `617ce060…`, `n109_rigidity_manifest.json` `2adab8f7…`) that differ from the files shipped in that asset, so `python3 -IB repro/verify_all.py --artifacts-dir DIR` on the extracted release assets exited `1` with `0 / 3` CnC manifests attested. The pins now name the shipped files: `n10_4_exact/n10_4_exact_cubes.json` (`02d9437b…`), `n7_5_exact/n7_5_exact_cases.json` (`d6051d7e…`), and `n109_rigidity/n109_rigidity_cases.json` (`bf0a93f7…`). The shipped files carry the same `256` / `4,160` / `2,080` rows with identical IDs, CNF/LRAT SHA-256 digests, LRAT sizes, and `cake_lpr` verdicts. Both release assets are unchanged.
+- **`repro/ARTIFACTS_MANIFEST.json`:** `size_bytes` of `doi6-v1.0.0-unsat-proofs.tar.xz` (`d8ab7c77…`) corrected from `31896000` to `31898152`. `archived_bundles` now lists exactly the files contained in the two release assets (removed entries for files not shipped in them: `n109_rigidity/`: `full_cert_readout_r4.json`; `n10_4_exact/`: `full_cert_readout_r2.json`, `witness_k10_l4_N101.txt`; `n7_5_exact/`: `full_cert_readout_r1.json`, `witness_k7_l5_N175.txt`).
+- **`repro/README.md`:** Counts updated to the current kit: `8` exact-threshold witnesses, `8` lower-bound witnesses, and `4` Lean modules (`49` theorems); the replay section now names both release assets and the `--require-lrat` command.
+- **Release-asset hosting stated explicitly:** `README.md`, `repro/README.md`, `repro/ARTIFACTS_MANIFEST.json` (`hosted_at`), and a new `MANIFEST.json` `release_assets` block record that `doi6-v1.0.0-unsat-proofs.tar.xz` (`31.90 MB`) is hosted on the GitHub Release only (not deposited on Zenodo), and `doi6-v1.2.0-cnc-cert-manifests.tar.xz` (`0.63 MB`) is attached to both the Zenodo record and the GitHub Release.
+
+### Added
+- **`repro/check_release_assets.py`:** Reads the two downloaded `.tar.xz` assets without extracting them and requires their SHA-256/size pins, safe member types/paths, exact equality between archive member paths and the artifact paths pinned for `verify_all.py` (`30 / 30`, with streamed per-member SHA-256), and agreement with `tar -tvf` when available.
+- **`repro/check_cnc_pins.py`:** Regression negative control. Checks `repro/ARTIFACTS_MANIFEST.json` against the extracted release assets, requires `verify_all.py --artifacts-dir DIR` to pass with `3 / 3` CnC manifests attested, and requires a wrong manifest file name or wrong manifest SHA-256 for each of the 3 CnC entries to fail (`6 / 6` rejected).
+
+### Unchanged
+- All scientific results, `repro/verify_all.py` (byte-identical to `v1.2.1`, SHA-256 `84c4db34…`; verdict labels unchanged), Lean modules, witnesses, receipts. Manuscript sources and PDF in `latex/` updated to `v1.2.2` with aligned public CnC manifest prefixes (`02d9437b`, `d6051d7e`, `bf0a93f7`) and exact release-asset hosting disclosures.
+
 ## [1.2.1] - 2026-12-18
 
 ### Fixed

@@ -19,15 +19,12 @@
       "var_nonhom_ap_N61_order.lrat": "5d91da324e2b4466f43689b688bb5b551e20068d1c6b2d54ce07e8ecd75ec86e"
     },
     "n109_rigidity": {
-      "full_cert_readout_r4.json": "3c85019e3e198a2370e97793c713da166e61656096f9109349f2f32e172e5a03",
       "n109_rigidity_base_13200.cnf": "90185e769bda73b84a7526ec4994a2437258f9e7c5ab55c09d1f9fcaea600956",
-      "n109_rigidity_manifest.json": "2adab8f7e89818f52a963edd524c5b812695c7680ac8f0bb8c2d77105748d1b3"
+      "n109_rigidity_cases.json": "bf0a93f73e972b0554867dbdf3bc909691a2ea3f3f99a8e66f3a420194436577"
     },
     "n10_4_exact": {
       "e176_k10_l4_N102_shared_totalizer_sign_x1.cnf": "59b4854683ce07b4e4663bc0212f2e0ef4954a36bea5233b86622590695253ef",
-      "full_cert_readout_r2.json": "7ad262178326dbe81edc87ccb8f07d4e615a1633b52d2cd28dbd751ad48b3d4f",
-      "n10_4_exact_manifest.json": "226e05e082b7faf336d527268114f68058803055dbec4c409fed0e213cf3043d",
-      "witness_k10_l4_N101.txt": "72fa3c83408e93401a961a7613a0a48271ac09b5e3e4b118ae22fd6748409054"
+      "n10_4_exact_cubes.json": "02d9437b1e2c019918d1e6ff1918eaa8da71b01803becf6f49cd685cc8970e55"
     },
     "n6_4": {
       "e176_k6_l4_N42_seqcount.cnf": "829a36e522ee0c943bb4efb3345f51d15d1573b37a8fa17597c0551f90e43c9f",
@@ -37,9 +34,7 @@
     },
     "n7_5_exact": {
       "e176_k7_l5_N176_direct_34916.cnf": "b1f4f9866c3297601fcec239e1396e13cd90e8bf31a321c494c445f09b5b1844",
-      "full_cert_readout_r1.json": "2c835ee8fa5ca683708282082889155eaf8787548ce6fdf98a99bb57ba7a63dd",
-      "n7_5_exact_manifest.json": "617ce0603759ddb75e5c8c0f8062302cc15f5319749e002a183a54a17a288968",
-      "witness_k7_l5_N175.txt": "5e382e96900726eb5fd81463b728e54498d5a426c113b3c9cdb4037b956d44dc"
+      "n7_5_exact_cases.json": "d6051d7ef6094133f80b0fb9d1f9d7139512087b0d3e10c7561ad5f1c04bc4ab"
     },
     "n8_4": {
       "e176_k8_l4_N66_seqcount.cnf": "86b0badbf31073e11e9fe104d590d3b9b6b126e1d101596c6fa500277726eed5",
@@ -65,8 +60,15 @@
         "sqfree_c2"
       ],
       "file": "doi6-v1.0.0-unsat-proofs.tar.xz",
+      "hosted_at": [
+        {
+          "location": "https://github.com/Keven-Crick/certified-finite-discrepancy-thresholds-ap/releases",
+          "service": "GitHub Release"
+        }
+      ],
+      "hosting_note": "GitHub Release only; not deposited on Zenodo.",
       "sha256": "d8ab7c77e1af9ee9bb34138d53fdacd3004f2183b6d36d2e5f4760561210bd7e",
-      "size_bytes": 31896000
+      "size_bytes": 31898152
     },
     {
       "covers": [
@@ -75,10 +77,21 @@
         "n109_rigidity"
       ],
       "file": "doi6-v1.2.0-cnc-cert-manifests.tar.xz",
+      "hosted_at": [
+        {
+          "location": "https://doi.org/10.5281/zenodo.25375106",
+          "service": "Zenodo"
+        },
+        {
+          "location": "https://github.com/Keven-Crick/certified-finite-discrepancy-thresholds-ap/releases",
+          "service": "GitHub Release"
+        }
+      ],
+      "hosting_note": "Attached to the Zenodo record and to the GitHub Release.",
       "sha256": "05be60e266afdf5c006a9f127a858f850673dad0acd32d719618002b803180e3",
       "size_bytes": 633156
     }
   ],
   "note": "Large CNF and LRAT UNSAT proof files are stored outside the lightweight source bundle and verified by SHA-256 + cake_lpr when --artifacts-dir and --cake-lpr are supplied to repro/verify_all.py.",
-  "schema": "erdos176.artifacts_manifest.v1.2.0"
+  "schema": "erdos176.artifacts_manifest.v1.2.2"
 }
