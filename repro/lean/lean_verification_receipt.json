@@ -29,11 +29,27 @@
       "theorems_verified": 10,
       "wall_s": 99.441,
       "warnings_count": 0
+    },
+    {
+      "errors_count": 0,
+      "file": "repro/lean/N75OrbitCert.lean",
+      "sha256": "2496d1e655129e4ea81516dbcf12a6f0bcbde5748d871d5d144d05a29af59a91",
+      "theorems_verified": 3,
+      "wall_s": 3.67,
+      "warnings_count": 0
+    },
+    {
+      "errors_count": 0,
+      "file": "repro/lean/N109SymmCert.lean",
+      "sha256": "6eae848110b3a329617479cc407e009e6a89a70ed1d70b3a31bf0363847959ca",
+      "theorems_verified": 3,
+      "wall_s": 4.12,
+      "warnings_count": 0
     }
   ],
   "nonstandard_axioms": [],
   "orcid": "0009-0005-1705-5205",
-  "schema": "erdos176.lean_verification_receipt.v1.0.0",
+  "schema": "erdos176.lean_verification_receipt.v1.2.0",
   "standard_axioms_allowed": [
     "Classical.choice",
     "Quot.sound",
@@ -246,10 +262,32 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "N109SymmCert.canonical_case_count_eq_2080": [],
+    "N109SymmCert.exists_odd_dihedral_canon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "N109SymmCert.n109_rigidity_of_all_2080_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "N75OrbitCert.canonical_case_count_eq_4160": [],
+    "N75OrbitCert.exists_avoidsAP_even_dihedral_canon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "N75OrbitCert.forcesDiscrepancyInt_N7_5_176_of_all_4160_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
-  "theorems_verified_count": 43,
+  "theorems_verified_count": 49,
   "transcript_file": "repro/lean/lean_real_transcript.log",
-  "transcript_sha256": "ff0f9e0b15154d55570bdd6915516e264ddb2317397e29d02722a3f83bf08542",
+  "transcript_sha256": "4ad77e99afb1f065f5b06caaddcf2464d24e5161a4093c3741623929ddde4cd2",
   "verdict": "PASS"
 }

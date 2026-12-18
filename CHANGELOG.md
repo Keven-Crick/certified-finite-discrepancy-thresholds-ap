@@ -2,6 +2,17 @@
 
 All notable changes to *Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions* (Concept DOI: [10.5281/zenodo.25375106](https://doi.org/10.5281/zenodo.25375106)).
 
+## [1.2.0] - 2026-12-18
+
+### Added
+- **Exact certification `N(7, 5) = N(7, 4) = 176`:** Promoted from lower-bound-only (`>= 176`) to a fully certified exact threshold via an exhaustive `4,160`-case 14-variable even-length dihedral orbit partition (`repro/lean/N75OrbitCert.lean`, pure Lean 4.37.0 `Init` core, 3 theorems, standard axioms only) over the direct 6-of-7 CNF (`176` vars, `34,916` clauses, base CNF `b1f4f986…`), with all `4,160 / 4,160` cases refuted by CaDiCaL 3.1.1 LRAT and verified by HOL4/CakeML `cake_lpr` (`s VERIFIED UNSAT`, `2.52 GB` LRAT, `0.192` CPU-hours), paired with Lean-certified `N = 175` witness `witness_N_7_5_ge_176` (`5e382e96…`).
+- **Machine-certified `n = 109` 96-template rigidity theorem (`k = 7, l = 5`):** Proves every `(7, 5)`-avoiding `±1`-coloring of `{1, ..., 109}` lies in one of the 96 mod-19 / mod-29 quadratic-character templates with flexible zero class (`2,928` colorings), sharp at `n = 108` (`repro/witnesses/rigidity_n108_non_template_control.txt`, `616ef514…`). Certified via `repro/lean/N109SymmCert.lean` (pure Lean 4.37.0 core, 3 theorems, standard axioms only) + all `2,080 / 2,080` canonical 13-variable center dihedral cases refuted by CaDiCaL 3.1.1 LRAT and verified by `cake_lpr` (`s VERIFIED UNSAT`, `1.13 GB` LRAT, `0.072` CPU-hours), plus verified `4,560`-pair `n = 108` overlap bound (`min = 37` jointly fixed disagreements).
+- **Second compressed release asset (`doi6-v1.2.0-cnc-cert-manifests.tar.xz`, `0.63 MB`, SHA-256 `05be60e2…`):** Bundles all three cube-and-conquer base CNFs and full per-cube/per-case `cake_lpr` SHA-256 manifests for `n10_4_exact/`, `n7_5_exact/`, and `n109_rigidity/`, complementing `doi6-v1.0.0-unsat-proofs.tar.xz` (`31.90 MB`, `d8ab7c77…`).
+- **Expanded Lean 4.37.0 formalization (`49` verified theorems across 4 pure-core modules):** Added `repro/lean/N75OrbitCert.lean` and `repro/lean/N109SymmCert.lean` (zero Mathlib, standard axioms only).
+
+### Scope Unchanged
+- `N(12, 4) = N(12, 3) >= 145` remains strictly lower-bound-only (`upper bound unverified`).
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

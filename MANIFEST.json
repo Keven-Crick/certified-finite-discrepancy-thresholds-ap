@@ -1,5 +1,25 @@
 {
   "author": "Keven Crick",
+  "certified_rigidity": {
+    "archive_subdir": "n109_rigidity",
+    "base_cnf_file": "n109_rigidity_base_13200.cnf",
+    "base_cnf_sha256": "90185e769bda73b84a7526ec4994a2437258f9e7c5ab55c09d1f9fcaea600956",
+    "case_manifest_file": "n109_rigidity_manifest.json",
+    "case_manifest_sha256": "2adab8f7e89818f52a963edd524c5b812695c7680ac8f0bb8c2d77105748d1b3",
+    "control_108_witness_file": "repro/witnesses/rigidity_n108_non_template_control.txt",
+    "control_108_witness_sha256": "616ef514aa5cc12bb99670846d0374286b1cee084a97d5b5e61776cd162ed4a8",
+    "expected_cases": 2080,
+    "id": "RIGIDITY_N109_K7_L5",
+    "independent_verification": "2,080-case direct 6-of-7 + 96-template-blocking CaDiCaL 3.1.1 LRAT + cake_lpr (1.13 GB LRAT); n=108 SAT control; Python + Lean 4.37.0 (N109SymmCert)",
+    "label": "n = 109 Mod-19 / Mod-29 96-Template Rigidity (k = 7, l = 5)",
+    "lean_theorem": "N109SymmCert.n109_rigidity_of_all_2080_cases",
+    "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+    "statement": "Every (7, 5)-avoiding {+1, -1}-coloring of {1, ..., 109} matches one of the 96 mod-19 / mod-29 quadratic-character templates with flexible zero class (2,928 colorings). Sharp at n = 108 (32 non-template exceptions).",
+    "template_overlap_min_fixed_disagreements_at_108": 37,
+    "total_cases_verified_unsat": 2080,
+    "total_cpu_hours": 0.072443,
+    "total_lrat_bytes": 1134459875
+  },
   "concept_doi": "10.5281/zenodo.25375106",
   "conventions": {
     "track_a_first_unsat": "N(k, l) is the least positive integer N such that every {+1, -1}-coloring of {1..N} contains a k-term AP with |sum| >= l. Exact value V has an avoiding witness of length V-1 and dual UNSAT proof at V. Lower bound N(k, l) >= L+1 has an avoiding witness of length L.",
@@ -99,6 +119,36 @@
       "witness_file": "repro/witnesses/track_a_lb_k10_l4_N101.txt",
       "witness_length": 101,
       "witness_sha256": "f5b569d38797b7604b2ea6be24793c0eec6a3af4a91ea2a5dd270bbcc38e40a3"
+    },
+    {
+      "archive_subdir": "n7_5_exact",
+      "base_cnf_file": "e176_k7_l5_N176_direct_34916.cnf",
+      "base_cnf_sha256": "b1f4f9866c3297601fcec239e1396e13cd90e8bf31a321c494c445f09b5b1844",
+      "convention": "first_unsat",
+      "cube_manifest_file": "n7_5_exact_manifest.json",
+      "cube_manifest_sha256": "617ce0603759ddb75e5c8c0f8062302cc15f5319749e002a183a54a17a288968",
+      "exact_value": 176,
+      "expected_cases": 4160,
+      "id": "N_7_5",
+      "independent_verification": "4,160-case direct 6-of-7 CaDiCaL 3.1.1 LRAT + cake_lpr (2.52 GB LRAT); Python + Lean 4.37.0 (N75OrbitCert)",
+      "label": "N(7, 5) = N(7, 4) = 176",
+      "lean_orbit_theorem": "N75OrbitCert.forcesDiscrepancyInt_N7_5_176_of_all_4160_cases",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_7_5_ge_176",
+      "mode": "erdos176",
+      "params": {
+        "k": 7,
+        "l": 5
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "proof_type": "cnc_4160_cases",
+      "total_cases_verified_unsat": 4160,
+      "total_cpu_hours": 0.192366,
+      "total_lrat_bytes": 2521515106,
+      "unsat_N": 176,
+      "unsat_certificates": {},
+      "witness_file": "repro/witnesses/track_a_lb_k7_l5_N175.txt",
+      "witness_length": 175,
+      "witness_sha256": "5e382e96900726eb5fd81463b728e54498d5a426c113b3c9cdb4037b956d44dc"
     },
     {
       "archive_subdir": "fap3",
@@ -247,6 +297,16 @@
       "file": "repro/lean/LowerBoundCerts.lean",
       "sha256": "f77d537d989ac5e5e64c09e58310a35180d7360555dda3dccbd8f9b186955923"
     },
+    "n109_symm_module": {
+      "expected_theorems": 3,
+      "file": "repro/lean/N109SymmCert.lean",
+      "sha256": "6eae848110b3a329617479cc407e009e6a89a70ed1d70b3a31bf0363847959ca"
+    },
+    "n75_orbit_module": {
+      "expected_theorems": 3,
+      "file": "repro/lean/N75OrbitCert.lean",
+      "sha256": "2496d1e655129e4ea81516dbcf12a6f0bcbde5748d871d5d144d05a29af59a91"
+    },
     "receipt_file": "repro/lean/lean_verification_receipt.json",
     "transcript_file": "repro/lean/lean_real_transcript.log"
   },
@@ -303,23 +363,6 @@
       "witness_file": "repro/witnesses/track_a_lb_k9_l5_N153.txt",
       "witness_length": 153,
       "witness_sha256": "e67247cee9479b83a7c0415bf62495ae2d4df3b8234798b1d2d9cf643ed153fc"
-    },
-    {
-      "convention": "first_unsat",
-      "id": "LB_N_7_5",
-      "independent_verification": "Python + Lean 4.37.0",
-      "label": "N(7, 5) = N(7, 4) >= 176",
-      "lean_theorem": "Erdos176LowerBounds.witness_N_7_5_ge_176",
-      "lower_bound": 176,
-      "mode": "erdos176",
-      "params": {
-        "k": 7,
-        "l": 5
-      },
-      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
-      "witness_file": "repro/witnesses/track_a_lb_k7_l5_N175.txt",
-      "witness_length": 175,
-      "witness_sha256": "5e382e96900726eb5fd81463b728e54498d5a426c113b3c9cdb4037b956d44dc"
     },
     {
       "convention": "first_unsat",
@@ -408,8 +451,8 @@
     }
   ],
   "orcid": "0009-0005-1705-5205",
-  "schema": "erdos176.verification-kit.v1.1.0",
+  "schema": "erdos176.verification-kit.v1.2.0",
   "supersedes_doi": "10.5281/zenodo.25375107",
   "title": "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

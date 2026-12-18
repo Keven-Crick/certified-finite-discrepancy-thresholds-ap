@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification kit, please cite it as below."
 type: software
 title: "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-18"
 license: CC-BY-4.0
 authors:

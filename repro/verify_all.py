@@ -197,7 +197,7 @@ def main() -> int:
     manifest = json.loads((kit / "MANIFEST.json").read_text(encoding="utf-8"))
     failures: List[str] = []
     report: Dict[str, object] = {
-        "schema": "erdos176.verify_all_report.v1.1.0",
+        "schema": "erdos176.verify_all_report.v1.2.0",
         "exact_values": [],
         "lower_bounds": [],
         "negative_controls": {},
@@ -283,21 +283,23 @@ def main() -> int:
                 if not art_dir.is_dir():
                     failures.append(f"{eid}: missing proof subdir {art_dir}")
                 else:
-                    if entry.get("proof_type") == "cnc_256_cubes":
+                    if entry.get("proof_type") in ("cnc_256_cubes", "cnc_4160_cases"):
+                        exp_n = 256 if entry["proof_type"] == "cnc_256_cubes" else int(entry.get("expected_cases", 4160))
+                        list_key = "cubes" if entry["proof_type"] == "cnc_256_cubes" else "cases"
                         b_cnf = art_dir / entry["base_cnf_file"]
                         b_man = art_dir / entry["cube_manifest_file"]
-                        for lbl, fp, exp in (("base_cnf", b_cnf, entry["base_cnf_sha256"]), ("cube_manifest", b_man, entry["cube_manifest_sha256"])):
+                        for lbl, fp, exp in (("base_cnf", b_cnf, entry["base_cnf_sha256"]), ("manifest", b_man, entry["cube_manifest_sha256"])):
                             if not fp.is_file():
                                 failures.append(f"{eid}: missing {lbl}: {fp}")
                             elif sha256_file(fp) != exp:
                                 failures.append(f"{eid}: {lbl} SHA mismatch")
                         if b_man.is_file():
                             cm = json.loads(b_man.read_text(encoding="utf-8"))
-                            cubes = cm.get("cubes", [])
-                            if len(cubes) != 256 or any(c.get("cake_lpr_verdict") != "s VERIFIED UNSAT" for c in cubes):
-                                failures.append(f"{eid}: cube manifest incomplete or unverified")
+                            items = cm.get(list_key, [])
+                            if len(items) != exp_n or any(c.get("cake_lpr_verdict") != "s VERIFIED UNSAT" for c in items):
+                                failures.append(f"{eid}: CnC manifest incomplete or unverified ({len(items)} != {exp_n})")
                             else:
-                                rec["cnc_manifest_verified"] = {"cubes": 256, "total_lrat_bytes": cm.get("total_lrat_bytes")}
+                                rec["cnc_manifest_verified"] = {"items": exp_n, "total_lrat_bytes": cm.get("total_lrat_bytes")}
                     for enc_name, enc_info in entry.get("unsat_certificates", {}).items():
                         cnf_p = art_dir / enc_info["cnf_file"]
                         lrat_p = art_dir / enc_info["lrat_file"]
@@ -363,9 +365,46 @@ def main() -> int:
     lb_p = kit / lean_cfg["lower_bounds_module"]["file"]
     rec_p = kit / lean_cfg["receipt_file"]
 
+    # 3B. Verify n=109 rigidity n=108 non-template control + 4,560-pair overlap bound (+ artifact check if --artifacts-dir)
+    rig_cfg = manifest.get("certified_rigidity")
+    if rig_cfg:
+        cw_p = kit / rig_cfg["control_108_witness_file"]
+        if not cw_p.is_file() or sha256_file(cw_p) != rig_cfg["control_108_witness_sha256"]:
+            failures.append("rigidity_n108_control: missing or SHA mismatch")
+        else:
+            ca = parse_signs(cw_p.read_text(encoding="ascii"))
+            cok, cworst, caps = verify_erdos176(ca, 7, 5)
+            def _leg(x: int, p: int) -> int:
+                r = x % p
+                return 0 if r == 0 else (1 if pow(r, (p - 1) // 2, p) == 1 else -1)
+            tpls = [[0 if (j - a) % p == 0 else eps * _leg(j - a, p) for j in range(108)] for p in (19, 29) for a in range(p) for eps in (-1, 1)]
+            min_ctrl_dis = min(sum(1 for j in range(108) if t[j] != 0 and t[j] != ca[j + 1]) for t in tpls)
+            min_pair_dis = min(sum(1 for j in range(108) if t1[j] != 0 and t2[j] != 0 and t1[j] != t2[j]) for i, t1 in enumerate(tpls) for t2 in tpls[i + 1:])
+            if not cok or min_ctrl_dis < 1 or min_pair_dis != 37:
+                failures.append(f"rigidity_n108_control failed: ok={cok} min_ctrl={min_ctrl_dis} min_pair={min_pair_dis}")
+            rig_rep = {"control_108_ok": cok and min_ctrl_dis >= 1, "aps_checked": caps, "max_ap_abs_sum": cworst, "overlap_4560_min_disagreements": min_pair_dis}
+            if args.artifacts_dir:
+                rdir = Path(args.artifacts_dir) / rig_cfg["archive_subdir"]
+                for lbl, fn, exp in (("base_cnf", rig_cfg["base_cnf_file"], rig_cfg["base_cnf_sha256"]), ("case_manifest", rig_cfg["case_manifest_file"], rig_cfg["case_manifest_sha256"])):
+                    fp = rdir / fn
+                    if not fp.is_file() or sha256_file(fp) != exp:
+                        failures.append(f"n109_rigidity: missing or SHA mismatch for {lbl}")
+                if (rdir / rig_cfg["case_manifest_file"]).is_file():
+                    rm_j = json.loads((rdir / rig_cfg["case_manifest_file"]).read_text(encoding="utf-8"))
+                    rcases = rm_j.get("cases", [])
+                    if len(rcases) != 2080 or any(c.get("cake_lpr_verdict") != "s VERIFIED UNSAT" for c in rcases):
+                        failures.append("n109_rigidity: case manifest incomplete or unverified")
+                    else:
+                        rig_rep["cases_verified_unsat"] = 2080
+            report["certified_rigidity"] = rig_rep
+
+    n75_p = kit / lean_cfg["n75_orbit_module"]["file"]
+    n109_p = kit / lean_cfg["n109_symm_module"]["file"]
     for lbl, fp, exp_sha in (
         ("core_module", core_p, lean_cfg["core_module"]["sha256"]),
         ("lower_bounds_module", lb_p, lean_cfg["lower_bounds_module"]["sha256"]),
+        ("n75_orbit_module", n75_p, lean_cfg["n75_orbit_module"]["sha256"]),
+        ("n109_symm_module", n109_p, lean_cfg["n109_symm_module"]["sha256"]),
     ):
         if not fp.is_file():
             failures.append(f"Lean {lbl} missing: {fp}")
@@ -382,8 +421,8 @@ def main() -> int:
         failures.append("Lean archived receipt verdict != PASS or exit_code != 0")
     if lean_rec.get("nonstandard_axioms") or lean_rec.get("forbidden_tokens_in_code"):
         failures.append("Lean archived receipt reports nonstandard axioms or forbidden tokens")
-    if lean_rec.get("theorems_verified_count", 0) < 43:
-        failures.append(f"Lean archived receipt theorem count < 43: {lean_rec.get('theorems_verified_count')}")
+    if lean_rec.get("theorems_verified_count", 0) < 49:
+        failures.append(f"Lean archived receipt theorem count < 49: {lean_rec.get('theorems_verified_count')}")
 
     report["lean"] = {
         "static_audit_ok": not any("Lean " in f for f in failures),

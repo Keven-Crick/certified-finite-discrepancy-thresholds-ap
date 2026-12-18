@@ -11,7 +11,7 @@ CERTIFIED EXACT TERMS AND VERIFIED LOWER BOUNDS:
 a(4)  = 35   (van der Waerden anchor W(2, 4) = 35)
 a(5)  = 178  (van der Waerden anchor W(2, 5) = 178)
 a(6)  = 42   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
-a(7) >= 176  (lower bound only: Lean 4.37.0 witness; N(7, 4) = N(7, 5) by parity)
+a(7)  = 176  (exact: Lean 4.37.0 witness + 4,160-case even-dihedral cake_lpr LRAT UNSAT, 2.52 GB LRAT; N(7,4)=N(7,5))
 a(8)  = 66   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
 a(9) >= 154  (lower bound only: Lean 4.37.0 witness; N(9, 4) = N(9, 5) by parity)
 a(10) = 102  (exact: Lean 4.37.0 witness + 256-cube shared_totalizer cake_lpr LRAT UNSAT, 7.31 GB LRAT)
@@ -25,7 +25,7 @@ By parity of a signed sum of n terms in {-1, +1}:
 - For even n, a(n) = N(n, 3) = N(n, 4), since every even-length AP has even signed sum.
 - For odd n, a(n) = N(n, 4) = N(n, 5), since every odd-length AP has odd signed sum.
 - For n = 4 and n = 5, |sum| >= 4 forces a monochromatic progression, so a(4) = W(2, 4) = 35 and a(5) = W(2, 5) = 178 (A005346).
-Certified exact values a(6) = 42 and a(8) = 66 are each backed by a pure-core Lean 4.37.0 avoiding witness (standard axioms only) and dual-encoding (sequential counter + unary totalizer) pure-RUP LRAT UNSAT proofs verified by HOL4/CakeML cake_lpr. Certified exact value a(10) = 102 is backed by a pure-core Lean 4.37.0 avoiding witness (N = 101) and an exhaustive 256-cube (depth 8, sign_x1 symmetry breaking) shared_totalizer CaDiCaL 3.1.1 LRAT UNSAT proof (7.31 GB LRAT) verified across all 256 leaves by cake_lpr and linked via Lean SplitTree.no_avoidsAP_of_all_leaves_unsat.
+Certified exact values a(6) = 42 and a(8) = 66 are each backed by pure-core Lean 4.37.0 avoiding witnesses (standard axioms only) and dual-encoding (sequential counter + unary totalizer) pure-RUP LRAT UNSAT proofs verified by HOL4/CakeML cake_lpr. Certified exact value a(7) = 176 is backed by a Lean 4.37.0 avoiding witness (N = 175) and an exhaustive 4,160-case even-dihedral orbit partition (N75OrbitCert.lean) verified across all 4,160 leaves by cake_lpr (2.52 GB LRAT). Certified exact value a(10) = 102 is backed by a Lean 4.37.0 avoiding witness (N = 101) and an exhaustive 256-cube shared_totalizer LRAT proof verified across all 256 leaves by cake_lpr (7.31 GB LRAT).
 
 LINKS:
 - T. F. Bloom, Erdős Problem #176, https://www.erdosproblems.com/176

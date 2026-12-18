@@ -28,7 +28,7 @@
   urlcolor=NavyAccent,
   pdftitle={Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions},
   pdfauthor={Keven Crick},
-  pdfsubject={Discrepancy Theory, Erdos Problem 176, SAT/LRAT Proofs, CakeML, Lean 4}
+  pdfsubject={Discrepancy Theory, Erdos Problem 176, SAT/LRAT Proofs, Template Rigidity, CakeML, Lean 4}
 ]{hyperref}
 \emergencystretch=2.4em
 
@@ -39,14 +39,11 @@
 \definecolor{CrimsonAccent}{HTML}{B91C1C}
 \definecolor{SlateText}{HTML}{334155}
 \definecolor{TintBlue}{HTML}{F0F5FA}
-\definecolor{TintTeal}{HTML}{F0FDFA}
-\definecolor{TintAmber}{HTML}{FFFBEB}
 \definecolor{RowShade}{HTML}{F8FAFC}
 
 % Section formatting
 \titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\small\bfseries\color{SlateText}}{\thesubsubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
 
@@ -57,7 +54,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\color{SlateText}\textit{Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions}}
-\fancyhead[R]{\footnotesize\color{SlateText}v1.1.0 --- December 2026}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.2.0 --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
@@ -66,7 +63,6 @@
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -91,43 +87,36 @@
   Witnesses for Arithmetic Progressions}\\[10pt]
   {\large\bfseries Keven Crick}\\[3pt]
   {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
-  {\footnotesize Version \texttt{1.1.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25375106}{\texttt{10.5281/zenodo.25375106}} \quad $\cdot$ \quad License: CC-BY-4.0}
+  {\footnotesize Version \texttt{1.2.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25375106}{\texttt{10.5281/zenodo.25375106}} \quad $\cdot$ \quad License: CC-BY-4.0}
 \end{center}
 \vspace{4pt}
 
 \begin{abstract}
 \noindent
-We present a machine-checkable collection of finite discrepancy thresholds and lower-bound witnesses for $\{-1, +1\}$-colorings along arithmetic progressions, spanning Erd\H{o}s Problem~\#176 ($N(k, \ell)$) and three closely related discrepancy functions: non-homogeneous arithmetic progression discrepancy $f_{\mathrm{AP}}(C)$, asymmetric homogeneous discrepancy $f(a, b)$, and squarefree-supported completely multiplicative discrepancy $f_{\mu^2}(C)$. Seven exact finite thresholds are certified by matching avoiding colorings and pure-RUP LRAT unsatisfiability proofs produced by \texttt{CaDiCaL~3.1.1} and checked by the HOL4/CakeML verified checker \texttt{cake\_lpr}:
+We present a machine-checkable collection of finite discrepancy thresholds, structural template-rigidity certificates, and lower-bound witnesses for $\{-1, +1\}$-colorings along arithmetic progressions, spanning Erd\H{o}s Problem~\#176 ($N(k, \ell)$) and three closely related discrepancy functions: non-homogeneous arithmetic progression discrepancy $f_{\mathrm{AP}}(C)$, asymmetric homogeneous discrepancy $f(a, b)$, and squarefree-supported completely multiplicative discrepancy $f_{\mu^2}(C)$. Eight exact finite thresholds are certified by matching avoiding colorings and pure-RUP LRAT unsatisfiability proofs produced by \texttt{CaDiCaL~3.1.1} and checked by the HOL4/CakeML verified checker \texttt{cake\_lpr}:
 \begin{gather*}
-N(6,4) = N(6,3) = 42, \qquad N(8,4) = N(8,3) = 66, \qquad N(10,4) = N(10,3) = 102, \\
+N(6,4) = N(6,3) = 42, \quad N(8,4) = N(8,3) = 66, \quad N(10,4) = N(10,3) = 102, \quad N(7,5) = N(7,4) = 176, \\
 f_{\mathrm{AP}}(3) = 26, \qquad f_{\mathrm{AP}}(4) = 60, \qquad f(1,4) = 131, \qquad f_{\mu^2}(2) = 329.
 \end{gather*}
-Six of these exact values are certified across two structurally independent CNF encodings, while $N(10,4) = 102$ (newly promoted in \texttt{v1.1.0}) is certified via an exhaustive $256$-cube \texttt{shared\_totalizer} cube-and-conquer proof ($7.31\,\mathrm{GB}$ LRAT, $0.596\,\mathrm{CPU\text{-}h}$) linked to the problem specification by a machine-checked cube-tree soundness theorem in Lean~4. Nine additional lower-bound witnesses for $N(k, \ell)$---including $N(12,4)\ge 145$, $N(14,4)\ge 209$, $N(7,5)\ge 176$, $N(9,5)\ge 154$, $N(11,5)\ge 172$, $N(8,6)\ge 975$, $N(10,6)\ge 190$, $N(12,6)\ge 255$, and an independent verification of the previously reported bound $N(17,2)\ge 274$---are checked both by a fail-closed, zero-dependency Python~3 verifier (separating witness-only checks from full LRAT replay) and by pure-core \texttt{Lean~4.37.0} kernel reduction ($43$ verified theorems across two modules, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only). Exact upper bounds for $N(12,4)$ and $N(17,2)$ are not claimed in this release, and prior-art status is reported separately from verification status throughout.
+Six of these values are certified across two structurally independent CNF encodings, while $N(10,4) = 102$ ($256$-cube \texttt{shared\_totalizer}, $7.31\,\mathrm{GB}$ LRAT) and newly promoted $N(7,5) = 176$ ($4{,}160$-case even-dihedral orbit partition, $2.52\,\mathrm{GB}$ LRAT) are certified by exhaustive \texttt{cake\_lpr} refutations linked to the problem specification in pure-core \texttt{Lean~4.37.0}. In a separately scoped structural theorem (Section~\ref{sec:rigidity}), we further certify that every $(7,5)$-avoiding coloring of $\{1,\dots,109\}$ belongs to one of $96$ mod-$19$/mod-$29$ quadratic-character templates ($2{,}080/2{,}080$ \texttt{cake\_lpr} UNSAT cases, $1.13\,\mathrm{GB}$ LRAT, sharp at $n{=}108$). Eight additional lower-bound witnesses---including $N(12,4)\ge 145$, $N(14,4)\ge 209$, $N(9,5)\ge 154$, $N(11,5)\ge 172$, $N(8,6)\ge 975$, $N(10,6)\ge 190$, $N(12,6)\ge 255$, and an independent verification of the previously reported bound $N(17,2)\ge 274$---are checked both by a fail-closed zero-dependency Python~3 verifier and by pure-core \texttt{Lean~4.37.0} ($49$ verified theorems across four zero-\texttt{Mathlib} modules, standard axioms only). Exact upper bounds for $N(12,4)$ and $N(17,2)$ are not claimed in this release.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-The discrepancy of $\{-1, +1\}$-colorings along arithmetic progressions is a classical theme linking Ramsey theory, combinatorial discrepancy, and multiplicative number theory~\cite{roth1964integer,matousek1996discrepancy,tao2016edp}. While asymptotic results establish that the discrepancy of $\{1, \dots, N\}$ along arithmetic progressions grows as $\Theta(N^{1/4})$~\cite{roth1964integer,matousek1996discrepancy} and that homogeneous discrepancy is unbounded for every $\pm 1$ sequence~\cite{tao2016edp}, finite threshold values remain sparse because both search spaces and refutation proofs scale rapidly with progression length and discrepancy bound.
-
-Modern SAT solving with independently verified unsatisfiability certificates has established landmark finite thresholds in discrepancy theory, beginning with Konev and Lisitsa's proof that the homogeneous discrepancy-$2$ threshold is $1160$ (unsatisfiable at $1161$)~\cite{konev2014sat,konev2015edp} and related encodings by Le~Bras, Gomes, and Selman~\cite{lebras2014edp}, and continuing with recent computational campaigns on Erd\H{o}s Problem~\#176 for discrepancy~$\ell = 2$~\cite{bloom2026erdos176,zhang2026discrepancy}. However, finite computational claims in combinatorics frequently suffer from three preventable failure modes:
-\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Off-by-one convention ambiguity:} some authors report the \emph{largest} avoiding length $V$ (max-avoiding convention), whereas Erd\H{o}s Problem~\#176 defines $N(k, \ell)$ as the \emph{least} forcing length $V$ (first-UNSAT convention).
-  \item \textbf{Encoder and verifier trust gaps:} a formally verified UNSAT checker such as \texttt{cake\_lpr}~\cite{tan2023cakelpr} certifies that a given CNF formula is unsatisfiable, but does not by itself rule out an encoding bug in the CNF generator or a fail-open wrapper script that skips proof replay when proof files are absent.
-  \item \textbf{Unverified or unseparated lower bounds:} large avoiding witnesses can easily hide edge-case indexing bugs unless checked independently by both an exact evaluator and a proof assistant kernel~\cite{moura2021lean4}.
-\end{enumerate}
+The discrepancy of $\{-1, +1\}$-colorings along arithmetic progressions links Ramsey theory, combinatorial discrepancy, and multiplicative number theory~\cite{roth1964integer,matousek1996discrepancy,tao2016edp}. While asymptotic results establish $\Theta(N^{1/4})$ AP discrepancy~\cite{roth1964integer,matousek1996discrepancy} and unbounded homogeneous discrepancy~\cite{tao2016edp}, certified finite thresholds remain sparse~\cite{konev2014sat,konev2015edp,lebras2014edp,bloom2026erdos176,zhang2026discrepancy}.
 
 \noindent
-\textbf{Contributions (\texttt{v1.1.0}, superseding \texttt{v1.0.0} \href{https://doi.org/10.5281/zenodo.25375107}{\texttt{10.5281/zenodo.25375107}}).} This release establishes:
+\textbf{Contributions (\texttt{v1.2.0}).} Superseding \texttt{v1.1.0} (DOI~\href{https://doi.org/10.5281/zenodo.25376330}{\nolinkurl{10.5281/zenodo.25376330}}) and \texttt{v1.0.0} (DOI~\href{https://doi.org/10.5281/zenodo.25375107}{\nolinkurl{10.5281/zenodo.25375107}}), this release delivers:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Seven certified exact thresholds (Section~\ref{sec:exact}):} six dual-encoding exact thresholds ($N(6,4) = 42$, $N(8,4) = 66$, $f_{\mathrm{AP}}(3) = 26$, $f_{\mathrm{AP}}(4) = 60$, $f(1,4) = 131$, $f_{\mu^2}(2) = 329$) certified across two structurally independent CNF encodings (\texttt{seqcount}~\cite{sinz2005seqcount} and \texttt{totalizer}~\cite{bailleux2003totalizer} for Track~A; \texttt{order} and \texttt{automaton} for Track~C) solved with \texttt{CaDiCaL~3.1.1}~\cite{biere2024cadical} into pure-RUP LRAT proofs checked by \texttt{cake\_lpr}~\cite{tan2023cakelpr}; plus \textbf{$N(10,4) = N(10,3) = 102$}, newly certified in \texttt{v1.1.0} via an exhaustive $256$-cube \texttt{shared\_totalizer} proof ($7.31\,\mathrm{GB}$ LRAT, all $256/256$ leaves verified by \texttt{cake\_lpr}).
-  \item \textbf{Nine kernel-verified lower-bound witnesses (Section~\ref{sec:lower}):} explicit avoiding colorings for $N(k,\ell)$ verified both by a fail-closed Python~3 checker with four failing negative controls and by pure-core \texttt{Lean~4.37.0} kernel reduction ($43$ theorems total, zero external libraries, standard axioms only), together with a direct semantic-fidelity bridge to \nolinkurl{FormalConjectures/ErdosProblems/176.lean} (Section~\ref{sec:lean}).
-  \item \textbf{Hardened fail-closed verification and scope honesty (Section~\ref{sec:limits}):} \texttt{v1.1.0} upgrades \nolinkurl{repro/verify_all.py} so default runs report \nolinkurl{PASS_WITNESS_ONLY} while full replay reports \nolinkurl{PASS_FULL_REPLAY} (failing closed with exit~$1$ on any empty, incomplete, or unverified proof directory), attaches the $31.90\,\mathrm{MB}$ compressed dual-encoding proof archive (\nolinkurl{doi6-v1.0.0-unsat-proofs.tar.xz}, SHA-256 \texttt{d8ab7c77\ldots}) as a direct release asset, marks $N(17,2) \ge 274$ as \emph{Reproduces known}~\cite{bloom2026erdos176,zhang2026discrepancy}, and explicitly withholds any exact claim for $N(12,4) = 145$.
+  \item \textbf{Eight certified exact thresholds (Section~\ref{sec:exact}):} six dual-encoding monolithic thresholds ($N(6,4){=}42$, $N(8,4){=}66$, $f_{\mathrm{AP}}(3){=}26$, $f_{\mathrm{AP}}(4){=}60$, $f(1,4){=}131$, $f_{\mu^2}(2){=}329$)~\cite{sinz2005seqcount,bailleux2003totalizer,biere2024cadical,tan2023cakelpr}; $N(10,4) = N(10,3) = 102$ ($256$-cube \texttt{shared\_totalizer}, $7.31\,\mathrm{GB}$ LRAT, $0.596\,\mathrm{CPU\text{-}h}$); and newly certified \textbf{$N(7,5) = N(7,4) = 176$} ($4{,}160$-case direct $6$-of-$7$ even-dihedral orbit partition, $2.52\,\mathrm{GB}$ LRAT, $0.192\,\mathrm{CPU\text{-}h}$, backed by Lean~4 \nolinkurl{N75OrbitCert.lean}).
+  \item \textbf{Machine-certified $n{=}109$ $96$-template rigidity theorem (Section~\ref{sec:rigidity}):} kept strictly distinct from the threshold table, proving via \nolinkurl{N109SymmCert.lean} and $2{,}080/2{,}080$ \texttt{cake\_lpr}-verified UNSAT cases ($1.13\,\mathrm{GB}$ LRAT, $0.072\,\mathrm{CPU\text{-}h}$) that every $(7,5)$-avoiding coloring of $[109]$ lies in one of $96$ mod-$19$/mod-$29$ quadratic-character templates (sharp at $n{=}108$), while explicitly separating machine-certified scope from desk-reviewed downstream consequences.
+  \item \textbf{Eight remaining kernel-verified lower-bound witnesses and fail-closed tooling (Sections~\ref{sec:lower}--\ref{sec:limits}):} $49$ pure-core \texttt{Lean~4.37.0} theorems across four zero-\texttt{Mathlib} modules~\cite{moura2021lean4}, fail-closed \nolinkurl{repro/verify_all.py} separating \nolinkurl{PASS_WITNESS_ONLY} from \nolinkurl{PASS_FULL_REPLAY}, and two direct compressed release assets (\nolinkurl{doi6-v1.0.0-unsat-proofs.tar.xz} $31.90\,\mathrm{MB}$ and \nolinkurl{doi6-v1.2.0-cnc-cert-manifests.tar.xz} $0.63\,\mathrm{MB}$).
 \end{itemize}
 
 \begin{scopebox}{Scope Boundary, Version History, and Prior-Art Classification}
 \small
-All results in \texttt{v1.1.0} separate \emph{verification status} from \emph{prior-art status}. Entries marked ``Unresolved priority --- 0 prior hits'' returned zero matches across dated searches of OEIS, arXiv, Zenodo, GitHub, and \texttt{erdosproblems.com/176} (including all pages of forum thread~\#176 as of December~18, 2026); absence of a search hit does not prove global priority. Relative to \texttt{v1.0.0}, \texttt{v1.1.0} promotes $N(10,4) = N(10,3) = 102$ to exact certified status (leaving $N(12,4) \ge 145$ lower-bound-only) and hardens \texttt{repro/verify\_all.py} to fail closed on incomplete proof replay (see \texttt{CHANGELOG.md}).
+All results in \texttt{v1.2.0} separate \emph{verification status} from \emph{prior-art status}. Entries marked ``Unresolved priority --- 0 prior hits'' returned zero matches across dated searches of OEIS, arXiv, Zenodo, GitHub, and \texttt{erdosproblems.com/176} (including all pages of forum thread~\#176 as of December~18, 2026); absence of a search hit does not prove global priority. Relative to \texttt{v1.1.0}, \texttt{v1.2.0} promotes $N(7,5) = N(7,4) = 176$ to exact certified status and adds the separately scoped $n{=}109$ $96$-template rigidity theorem; $N(12,4) \ge 145$ remains strictly lower-bound-only (see \texttt{CHANGELOG.md}).
 \end{scopebox}
 
 \section{Definitions, Indexing Conventions, and Parity Collapse}
@@ -136,23 +125,14 @@ All results in \texttt{v1.1.0} separate \emph{verification status} from \emph{pr
 Let $[N] = \{1, 2, \dots, N\}$ for $N \in \mathbb{N}_{\ge 1}$. A \emph{sign coloring} of $[N]$ is a function $f : [N] \to \{-1, +1\}$.
 
 \begin{definition}[Track~A: Erd\H{o}s Problem~\#176 --- First-UNSAT Convention]
-For integers $k \ge 1$ and $\ell \ge 1$, define $N(k, \ell)$ to be the \emph{least} integer $N \ge 1$ such that every coloring $f : [N] \to \{-1, +1\}$ contains a $k$-term arithmetic progression $a, a+d, \dots, a+(k-1)d \subseteq [N]$ (with $a \ge 1$, $d \ge 1$) satisfying
-\[
-\left|\sum_{i=0}^{k-1} f(a + id)\right| \ge \ell.
-\]
-Thus $N(k,\ell) \ge L + 1$ holds if and only if there exists an avoiding coloring of $[L]$ whose $k$-term AP sums all have absolute value strictly less than $\ell$, and $N(k,\ell) = V$ holds if and only if an avoiding witness exists at $V - 1$ while no avoiding coloring exists at $V$.
+For integers $k, \ell \ge 1$, $N(k, \ell)$ is the \emph{least} integer $N \ge 1$ such that every coloring $f : [N] \to \{-1, +1\}$ contains a $k$-term arithmetic progression $a, a+d, \dots, a+(k-1)d \subseteq [N]$ ($a, d \ge 1$) with $\left|\sum_{i=0}^{k-1} f(a + id)\right| \ge \ell$. Thus $N(k,\ell) = V$ iff an avoiding coloring exists at $V-1$ and none exists at $V$.
 \end{definition}
 
 \begin{definition}[Track~C: Max-Avoiding Discrepancy Thresholds]
-We consider three classical discrepancy threshold functions under the \emph{max-avoiding} convention, where $V$ denotes the \emph{largest} $N \ge 1$ admitting a valid coloring and $V + 1$ is the least unsatisfiable length:
-\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Non-homogeneous AP discrepancy $f_{\mathrm{AP}}(C)$ (Track~C1):} largest $N$ admitting $f : [N] \to \{-1, +1\}$ such that $\left|\sum_{i=0}^{m-1} f(a + id)\right| \le C$ for every arithmetic progression $a + id \subseteq [N]$ of every length $m \ge 1$ and stride $d \ge 1$.
-  \item \textbf{Asymmetric homogeneous discrepancy $f(a, b)$ (Track~C3):} largest $N$ admitting $f : [N] \to \{-1, +1\}$ such that $-a \le \sum_{i=1}^{m} f(di) \le +b$ for all $d \ge 1$ and $m \ge 1$ with $dm \le N$.
-  \item \textbf{Squarefree-supported completely multiplicative discrepancy $f_{\mu^2}(C)$ (Track~C4~\cite{aymone2022squarefree}):} largest $N$ admitting a completely multiplicative function $g : \mathbb{N}_{\ge 1} \to \{-1, +1\}$ (i.e., $g(1)=1$ and $g(mn)=g(m)g(n)$) such that the squarefree-supported function $f(n) = \mu^2(n)\,g(n) \in \{-1, 0, +1\}$ satisfies $\left|\sum_{i=1}^{m} f(di)\right| \le C$ for all $d \ge 1, m \ge 1$ with $dm \le N$.
-\end{enumerate}
+Under the \emph{max-avoiding} convention, $V$ is the \emph{largest} $N \ge 1$ admitting a valid coloring and $V + 1$ is the least unsatisfiable length: (1)~$f_{\mathrm{AP}}(C)$ bounds $\left|\sum_{i=0}^{m-1} f(a + id)\right| \le C$ over all APs in $[N]$; (2)~$f(a, b)$ bounds $-a \le \sum_{i=1}^{m} f(di) \le +b$ over all homogeneous APs $dm \le N$; and (3)~$f_{\mu^2}(C)$~\cite{aymone2022squarefree} requires a completely multiplicative $g : \mathbb{N}_{\ge 1} \to \{-1, +1\}$ such that $f(n) = \mu^2(n)g(n)$ satisfies $\left|\sum_{i=1}^{m} f(di)\right| \le C$ for all $dm \le N$.
 \end{definition}
 
-Table~\ref{tab:conventions} summarizes the side-by-side correspondence between the First-UNSAT and Max-Avoiding conventions to prevent off-by-one confusion when comparing tables across the literature.
+Table~\ref{tab:conventions} records both conventions side by side to eliminate off-by-one ambiguity.
 
 \begin{table}[htbp]
 \centering
@@ -177,31 +157,20 @@ Track~C4 (Max-Avoiding) & $f_{\mu^2}(C)$ & Completely mult.\ $g$, $f=\mu^2 g$, $
 
 \begin{proposition}[Parity Collapse for Track~A, Machine-Checked in Lean~4]
 \label{prop:parity}
-For every $k, \ell \ge 1$ with $k \not\equiv \ell \pmod{2}$, every $k$-term $\pm 1$ sum satisfies $\sum_{i=0}^{k-1} f(a+id) \equiv k \pmod{2}$, so $|\sum_{i=0}^{k-1} f(a+id)| \ge \ell$ is equivalent to $|\sum_{i=0}^{k-1} f(a+id)| \ge \ell + 1$. Consequently, $N(k, \ell) = N(k, \ell + 1)$.
+Whenever $k \not\equiv \ell \pmod{2}$, every $k$-term $\pm 1$ sum satisfies $\sum_{i=0}^{k-1} f(a+id) \equiv k \pmod{2}$, so $|\sum| \ge \ell \iff |\sum| \ge \ell + 1$ and $N(k, \ell) = N(k, \ell + 1)$. Verified as \nolinkurl{DiscrepancyCertCore.forcesDiscrepancyInt_parity_eq}.
 \end{proposition}
-\begin{proof}
-Each term $f(a+id) \in \{-1, +1\}$ is odd, so the sum of $k$ odd integers has the same parity as $k$. When $k \not\equiv \ell \pmod{2}$, the value $|\sum| = \ell$ is unattainable, leaving $|\sum| \ge \ell \iff |\sum| \ge \ell + 1$. Formally verified as \nolinkurl{DiscrepancyCertCore.forcesDiscrepancyInt_parity_eq} in \nolinkurl{repro/lean/Erdos176CertKit.lean}.
-\end{proof}
-
-\begin{remark}[Connection to van der Waerden Numbers]
-By Proposition~\ref{prop:parity}, for $k = 4$ and $\ell = 4$, $|\sum| \ge 4$ forces a monochromatic $4$-AP, so $N(4,4) = N(4,3) = W(2,4) = 35$. Similarly, for $k = 5$ and $\ell = 4$, parity forces $|\sum| \ge 5$ (a monochromatic $5$-AP), so $N(5,4) = N(5,5) = W(2,5) = 178$. For even $k \in \{6, 8, 10\}$ and $\ell = 4$, however, $|\sum| < 4$ requires at most $(k/2)+1$ signs of either color, yielding $N(6,4)=42$, $N(8,4)=66$, and $N(10,4)=102$---far below the corresponding van der Waerden numbers.
-\end{remark}
 
 \section{Formal Verification Architecture and Semantic Fidelity}
 \label{sec:lean}
 
-Every quantitative claim in this release rests on two complementary formal pipelines designed to minimize and separate the trusted computing base.
-
-\subsection{Pure-Core Lean~4.37.0 Formalization and Upstream Bridge}
-Two self-contained Lean~4 modules ship in \texttt{repro/lean/}: \texttt{Erdos176CertKit.lean} ($33$ theorems, SHA-256 \texttt{1f18a1d0\ldots}) and \texttt{LowerBoundCerts.lean} ($10$ theorems, SHA-256 \texttt{f77d537d\ldots}). Both import \emph{only} Lean~4's built-in \texttt{Init} core (zero \texttt{Mathlib}, zero third-party packages), allowing any user with stock \texttt{Lean~4.37.0} (\cite{moura2021lean4}, commit \texttt{8ace68f1}) to replay all $43$ theorems offline in $\sim 103\,\mathrm{s}$ single-threaded within $1.5\,\mathrm{GiB}$ RAM.
-
-To guarantee that our integer specification matches the community benchmark formalization of Erd\H{o}s Problem~\#176, Table~\ref{tab:bridge} maps each construct in \texttt{Erdos176CertKit.lean} directly against \nolinkurl{google-deepmind/formal-conjectures} at pinned commit \texttt{747e8ae5}, file \nolinkurl{FormalConjectures/ErdosProblems/176.lean} (SHA-256 \texttt{28db756a\ldots}), which defines:
-\begin{quote}\ttfamily\scriptsize
-def ForcesDiscrepancy (k : $\mathbb{N}$) ($\ell$ : $\mathbb{R}$) (N : $\mathbb{N}$) : Prop :=\\
-\quad $\forall$ f : $\mathbb{N}$ $\to$ $\mathbb{Z}$, ($\forall$ n, 1 $\le$ n $\to$ n $\le$ N $\to$ f n = 1 $\lor$ f n = -1) $\to$\\
-\quad\quad $\exists$ a d : $\mathbb{N}$, 0 < d $\land$ 1 $\le$ a $\land$ a + (k - 1) * d $\le$ N $\land$\\
-\quad\quad\quad $\ell$ $\le$ |((($\sum$ i $\in$ Finset.range k, f (a + i * d)) : $\mathbb{Z}$) : $\mathbb{R}$)|
-\end{quote}
+Four self-contained pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} modules ship in \texttt{repro/lean/} importing \emph{only} \texttt{Init} (zero \texttt{Mathlib}, $49$ audited theorems total, transcript SHA-256 \texttt{4ad77e99\ldots}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \nolinkurl{Erdos176CertKit.lean} (\texttt{1f18a1d0\ldots}, $33$ theorems, $3.17\,\mathrm{s}$): integer specialization \texttt{ForcesDiscrepancyInt}, parity collapse, dihedral symmetry (\nolinkurl{avoidsAP_neg_symm}, \nolinkurl{avoidsAP_rev_symm}), cube-tree completeness (\nolinkurl{SplitTree.no_avoidsAP_of_all_leaves_unsat}), and exact witnesses $N(6,4)\ge 42$, $N(8,4)\ge 66$.
+  \item \nolinkurl{LowerBoundCerts.lean} (\texttt{f77d537d\ldots}, $10$ theorems, $99.44\,\mathrm{s}$): bit-packed \texttt{Nat} avoiding witnesses verified via \nolinkurl{not_forces_of_range} and \nolinkurl{checkStrideRange_sound} (including $N(10,4)\ge 102$ and $N(7,5)\ge 176$, both now promoted to exact).
+  \item \nolinkurl{N75OrbitCert.lean} (\texttt{2496d1e6\ldots}, $3$ theorems, $3.67\,\mathrm{s}$): proves that the $4{,}160$ canonical $14$-variable center dihedral orbits cover all $2^{14} = 16{,}384$ center assignments of $[176]$ under negation and reversal, linking the $4{,}160$-case UNSAT refutation directly to \texttt{ForcesDiscrepancyInt 7 5 176}.
+  \item \nolinkurl{N109SymmCert.lean} (\texttt{6eae8481\ldots}, $3$ theorems, $4.12\,\mathrm{s}$): proves closure of the $96$ mod-$19$/mod-$29$ templates under global negation and reversal (\texttt{anyTemplate96\_neg}, \texttt{anyTemplate96\_rev}) and proves \nolinkurl{n109_rigidity_of_all_2080_cases} over the $64 \times 65 / 2 = 2{,}080$ canonical $13$-variable center orbits.
+\end{itemize}
+Automated \texttt{\#print axioms} auditing confirms $0$ errors, $0$ warnings, $0$ \texttt{sorry}/\texttt{admit}, $0$ \texttt{native\_decide}/\nolinkurl{Lean.ofReduceBool}, and strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ ($2$ core theorems completely axiom-free). Table~\ref{tab:bridge} records the exact semantic bridge to \nolinkurl{google-deepmind/formal-conjectures} commit \texttt{747e8ae5}, \nolinkurl{FormalConjectures/ErdosProblems/176.lean} (SHA-256 \texttt{28db756a\ldots}).
 
 \begin{table}[htbp]
 \centering
@@ -209,7 +178,7 @@ def ForcesDiscrepancy (k : $\mathbb{N}$) ($\ell$ : $\mathbb{R}$) (N : $\mathbb{N
 \label{tab:bridge}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Component} & \textbf{\texttt{FormalConjectures} (\texttt{747e8ae5})} & \textbf{\texttt{Erdos176CertKit.lean}} & \textbf{Correspondence} \\
@@ -222,36 +191,30 @@ AP sum & \texttt{$\sum$ i $\in$ Finset.range k, f (a+i*d)} & \texttt{apSum f a d
 Threshold ($\ell \in \mathbb{N}$) & \texttt{($\ell$ : $\mathbb{R}$) $\le$ |((s : $\mathbb{Z}$) : $\mathbb{R}$)|} & \texttt{(l : Int) $\le$ Int.ofNat s.natAbs} & Equivalent via $\mathbb{Z} \hookrightarrow \mathbb{R}$ \\
 Non-forcing & \texttt{$\neg$ ForcesDiscrepancy k $\ell$ N} & \texttt{$\neg$ ForcesDiscrepancyInt k l N} & Equiv.\ to $\exists f, \texttt{AvoidsAP}$ \\
 \rowcolor{RowShade}
-Symm.\ \& tree & --- & \nolinkurl{avoidsAP_neg_symm}, \nolinkurl{SplitTree.no_avoidsAP_of_all_leaves_unsat} & Pure core (0 custom axioms; 2 axiom-free) \\
+Orbits \& trees & --- & \nolinkurl{SplitTree}, \nolinkurl{N75OrbitCert}, \nolinkurl{N109SymmCert} & Pure core (0 custom axioms) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\noindent
-\textbf{Axiom hygiene.} Automated \texttt{\#print axioms} auditing across all $43$ verified theorems (\nolinkurl{repro/lean/lean_verification_receipt.json}, transcript SHA-256 \texttt{ff0f9e0b\ldots}) confirms $0$ errors, $0$ warnings, $0$ \texttt{sorry}/\texttt{admit}, $0$ \texttt{native\_decide} or \nolinkurl{Lean.ofReduceBool}, and $0$ non-standard axioms: $41$ theorems depend strictly on subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, while \nolinkurl{SplitTree.unsat_of_all_leaves_unsat} and \nolinkurl{satisfiesAssums_of_subset} are completely axiom-free.
-
-\subsection{SAT/LRAT Certification with \texorpdfstring{\texttt{cake\_lpr}}{cake\_lpr}}
-All exact upper bounds (Section~\ref{sec:exact}) are produced by \texttt{CaDiCaL~3.1.1}~\cite{biere2024cadical} (\texttt{-{}-lrat -{}-binary=false -{}-no-factor}) as pure-RUP LRAT proof traces and independently checked by \texttt{cake\_lpr}~\cite{tan2023cakelpr} (\texttt{s VERIFIED UNSAT}):
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Dual-encoding monolithic proofs (6 thresholds):} Track~A thresholds $N(6,4)=42$ and $N(8,4)=66$ are each encoded independently via Sinz's sequential counter (\texttt{seqcount}~\cite{sinz2005seqcount}) and Bailleux--Boufkhad's unary totalizer (\texttt{totalizer}~\cite{bailleux2003totalizer}) with Lean-proved sign-flip symmetry breaking $f(1) = +1$ (\nolinkurl{avoidsAP_neg_symm}). Track~C thresholds $f_{\mathrm{AP}}(3)=26$, $f_{\mathrm{AP}}(4)=60$, $f(1,4)=131$, and $f_{\mu^2}(2)=329$ are each encoded independently via an order encoding (\texttt{order}) and a finite-state running-sum automaton (\texttt{automaton}); for $f_{\mu^2}(2)$, prime variables $g(p) \in \{-1,+1\}$ enforce complete multiplicativity via exact XOR-chain parity constraints with $f(n)=0$ on non-squarefree $n$.
-  \item \textbf{Exhaustive $256$-cube proof for $N(10,4)=102$ (\texttt{v1.1.0}):} Because monolithic single-core solving at $N=102$ ($528$ $10$-APs) exceeds $10$ minutes, we apply a shared unary totalizer (\texttt{shared\_totalizer}, asserting both upper and lower cardinality bounds on the same output layer per $10$-AP: $12,774$ variables and $50,689$ clauses, regression-checked on $N(6,4)=42$ and $N(8,4)=66$) with Lean-proved $f(1)=+1$ symmetry breaking, partitioned into a complete depth-$8$ binary split tree ($2^8 = 256$ disjoint cubes) over central high-degree variables $\{48, 49, 50, 51, 52, 53, 54, 55\}$. Every leaf checks \texttt{s VERIFIED UNSAT} under \texttt{cake\_lpr} ($0$ SAT, $0$ unresolved), and completeness of the $256$-leaf tree is proved inside Lean~4 (\nolinkurl{SplitTree.no_avoidsAP_of_all_leaves_unsat}).
-\end{itemize}
-
-\section{Certified Exact Thresholds (Seven Values)}
+\section{Certified Exact Thresholds (Eight Values)}
 \label{sec:exact}
 
-Table~\ref{tab:exact} lists all seven exact thresholds certified in \texttt{v1.1.0}, pairing every avoiding witness with its verified \texttt{cake\_lpr} refutation certificates. All $24$ monolithic CNF/LRAT files (bundles \texttt{n6\_4}, \texttt{n8\_4}, \texttt{fap3}, \texttt{fap4}, \texttt{asym1\_4}, \texttt{sqfree\_c2}) and the \texttt{n10\_4\_exact} base CNF plus $256$-cube per-leaf SHA-256 manifest are pinned in \nolinkurl{repro/ARTIFACTS_MANIFEST.json} and \nolinkurl{repro/receipts/exact_certifications_summary.json}.
+Table~\ref{tab:exact} lists all eight exact thresholds certified in \texttt{v1.2.0}. The first six thresholds are certified across two structurally independent CNF encodings (\texttt{seqcount}~\cite{sinz2005seqcount} and \texttt{totalizer}~\cite{bailleux2003totalizer} for Track~A; \texttt{order} and \texttt{automaton} for Track~C) solved with \texttt{CaDiCaL~3.1.1}~\cite{biere2024cadical} into pure-RUP LRAT proofs checked by \texttt{cake\_lpr}~\cite{tan2023cakelpr}. The two larger Track~A thresholds use Lean-verified case decompositions:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{$N(10,4) = N(10,3) = 102$ (\texttt{v1.1.0}):} \texttt{shared\_totalizer} base CNF ($12{,}774$ vars, $50{,}689$ clauses, \texttt{sign\_x1}), depth-$8$ binary tree ($256$ cubes over $\{48..55\}$), all $256/256$ leaves verified by \texttt{cake\_lpr} ($7.31\,\mathrm{GB}$ LRAT, $0.596\,\mathrm{CPU\text{-}h}$).
+  \item \textbf{$N(7,5) = N(7,4) = 176$ (new \texttt{v1.2.0}):} Direct $6$-of-$7$ CNF forbidding $\ge 6$ equal signs in any of the $2{,}494$ $7$-APs of $[176]$ ($176$ variables, $34{,}916$ clauses, base CNF \texttt{b1f4f986\ldots}), partitioned into $4{,}160$ canonical even-dihedral center orbits (\nolinkurl{N75OrbitCert.lean}). All $4{,}160/4{,}160$ cases returned \texttt{cake\_lpr s VERIFIED UNSAT} ($2.52\,\mathrm{GB}$ LRAT, $692.5\,\mathrm{s} = 0.192\,\mathrm{CPU\text{-}h}$ total solve+check, $0$ SAT, $0$ unresolved).
+\end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Seven certified exact finite discrepancy thresholds in \texttt{v1.1.0}. The first six thresholds are certified across two independent CNF encodings (\texttt{CaDiCaL~3.1.1} pure-RUP LRAT $\to$ \texttt{cake\_lpr} \texttt{s VERIFIED UNSAT}); $N(10,4)=102$ is certified via an exhaustive $256$-cube \texttt{shared\_totalizer} proof ($0.596\,\mathrm{CPU\text{-}h}$ total: $1,660.4\,\mathrm{s}$ solve + $486.4\,\mathrm{s}$ \texttt{cake\_lpr}). LRAT sizes use decimal SI units ($\mathrm{KB}{=}10^3\,\mathrm{B}$, $\mathrm{MB}{=}10^6\,\mathrm{B}$, $\mathrm{GB}{=}10^9\,\mathrm{B}$). All seven entries have zero prior-art hits as of December~18, 2026 (unresolved priority).}
+\caption{Eight certified exact finite discrepancy thresholds in \texttt{v1.2.0}. The first six thresholds are dual-encoding monolithic \texttt{cake\_lpr} proofs; $N(10,4){=}102$ ($256$ cubes) and $N(7,5){=}176$ ($4{,}160$ dihedral orbit cases) are exhaustive \texttt{cake\_lpr} proofs with Lean~4 orbit/tree soundness. LRAT sizes use decimal SI units ($\mathrm{KB}{=}10^3\,\mathrm{B}$, $\mathrm{MB}{=}10^6\,\mathrm{B}$, $\mathrm{GB}{=}10^9\,\mathrm{B}$). All eight entries have zero prior-art hits as of December~18, 2026 (unresolved priority).}
 \label{tab:exact}
 \scriptsize
-\setlength{\tabcolsep}{2.9pt}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabular}{@{}lllrrrrll@{}}
 \toprule
-\textbf{Target (Exact)} & \textbf{Conv.} & \textbf{Encoding} & \textbf{Vars} & \textbf{Clauses} & \textbf{LRAT} & \textbf{Replay} & \textbf{Witness SHA} & \textbf{Proof SHA} \\
+\textbf{Target (Exact)} & \textbf{Conv.} & \textbf{Encoding} & \textbf{Vars} & \textbf{Clauses} & \textbf{LRAT} & \textbf{Time} & \textbf{Witness SHA} & \textbf{Proof SHA} \\
 \midrule
  & First-UNSAT & \texttt{seqcount} & 4,410 & 8,113 & 1.12\,MB & 0.064\,s & & \texttt{bb23ee20} \\
 \multirow{-2}{*}{\textbf{$N(6,4){=}42$}} & ($N(6,3){=}42$) & \texttt{totalizer} & 3,162 & 5,617 & 1.10\,MB & 0.064\,s & \multirow{-2}{*}{\texttt{4a2f3e12} ($41$)} & \texttt{db807d52} \\
@@ -278,101 +241,40 @@ Table~\ref{tab:exact} lists all seven exact thresholds certified in \texttt{v1.1
 \multirow{-2}{*}{\textbf{$f_{\mu^2}(2){=}329$}} & (UNSAT $330$) & \texttt{automaton} & 1,957 & 6,072 & 25.9\,KB & 0.026\,s & \texttt{d6376fd2} ($f$) & \texttt{da36b0dd} \\
 \midrule
 \textbf{$N(10,4){=}102$} & First-UNSAT & \texttt{shared\_tot.} & 12,774 & 50,689 & 7.31\,GB & 486.4\,s & \texttt{f5b569d3} ($101$) & \texttt{59b48546} (CNF) \\
-(new \texttt{v1.1.0}) & ($N(10,3){=}102$) & (256 cubes) & (base) & (base) & (256 leaves) & (total) & (Lean + \texttt{72fa3c83}) & \texttt{226e05e0} (man.) \\
+(\texttt{v1.1.0}) & ($N(10,3){=}102$) & (256 cubes) & (base) & (base) & (256 leaves) & (\texttt{cake}) & (Lean + \texttt{72fa3c83}) & \texttt{226e05e0} (man.) \\
+\midrule
+\rowcolor{RowShade}
+\textbf{$N(7,5){=}176$} & First-UNSAT & \texttt{direct 6/7} & 176 & 34,916 & 2.52\,GB & 692.5\,s & \texttt{5e382e96} ($175$) & \texttt{b1f4f986} (CNF) \\
+\rowcolor{RowShade}
+(new \texttt{v1.2.0}) & ($N(7,4){=}176$) & (4,160 orbits) & (base) & (base) & (4,160 cases) & (CPU tot.) & (Lean \texttt{N75Orbit}) & \texttt{617ce060} (man.) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:proofs} compares LRAT proof sizes and single-core \texttt{cake\_lpr} replay times across all seven exact thresholds. Two empirical patterns stand out:
+\section{Machine-Certified \texorpdfstring{$n = 109$}{n = 109} Template-Rigidity Theorem (Separate Scope)}
+\label{sec:rigidity}
+
+Kept strictly separate from the threshold counts in Table~\ref{tab:exact}, \texttt{v1.2.0} adds a machine-certified structural classification of all $(7,5)$-avoiding $\pm 1$-colorings at length $n = 109$. For $p \in \{19, 29\}$, shift $a \in \{0, \dots, p-1\}$, and sign $\varepsilon \in \{-1, +1\}$, define a mod-$p$ quadratic-character template $T_{p,a,\varepsilon}$ on $[109]$ by $f(j) = \varepsilon \left(\frac{j - a}{p}\right)$ whenever $p \nmid (j - a)$, leaving positions $j \equiv a \pmod{p}$ unrestricted (flexible zero class). Together these form $2(19 + 29) = 96$ templates.
+
+\begin{theorem}[Machine-Certified $n = 109$ $96$-Template Rigidity]
+\label{thm:rigidity}
+Every coloring $f : [109] \to \{-1, +1\}$ avoiding $7$-term arithmetic progressions of signed sum $|\sum| \ge 5$ matches at least one of the $96$ mod-$19$/mod-$29$ quadratic-character templates $T_{p,a,\varepsilon}$. The threshold $n = 109$ is sharp: at $n = 108$, non-template avoiding colorings exist.
+\end{theorem}
+
+\paragraph{Strict Separation of Machine-Certified vs.\ Desk-Reviewed Scope.}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Tight cross-encoding agreement and exponential scaling along $N(k,4)$:} Across the six dual-encoding thresholds, both independent encodings agree within $1.02\times$--$1.56\times$ in proof size and replay time. Along the even-$k$ Erd\H{o}s~\#176 slice $N(k,4)$, LRAT proof volume grows steeply from $1.10\,\mathrm{MB}$ at $N(6,4)=42$ to $36.48\,\mathrm{MB}$ at $N(8,4)=66$ ($33\times$) and $7.31\,\mathrm{GB}$ across $256$ cubes at $N(10,4)=102$ ($200\times$).
-  \item \textbf{Compact squarefree CMS refutation:} Although $f_{\mu^2}(2) = 329$ has the largest threshold $N$, complete multiplicativity collapses the free variables to primes $p \le 330$ ($66$ primes), keeping the UNSAT certificate at just $25.9$--$27.3\,\mathrm{KB}$ ($\le 0.036\,\mathrm{s}$ \texttt{cake\_lpr} replay).
+  \item \textbf{Machine-certified (Lean~4.37.0 + \texttt{cake\_lpr}, zero gaps):} Pure-core \nolinkurl{repro/lean/N109SymmCert.lean} (\texttt{6eae8481\ldots}, $3$ theorems, standard axioms only) proves that the $96$-template union is closed under global negation and reversal and reduces Theorem~\ref{thm:rigidity} to $2{,}080$ canonical $13$-variable center orbits (\nolinkurl{n109_rigidity_of_all_2080_cases}). Over the base CNF (\texttt{90185e76\ldots}, $109$ variables, $936\times 14 + 96 = 13{,}200$ clauses encoding $(7,5)$-avoidance plus $96$ template-blocking clauses), all $2{,}080/2{,}080$ canonical cases were refuted by \texttt{CaDiCaL~3.1.1} and checked \texttt{s VERIFIED UNSAT} by \texttt{cake\_lpr} ($1.13\,\mathrm{GB}$ LRAT, $260.80\,\mathrm{s} = 0.0724\,\mathrm{CPU\text{-}h}$, manifest \texttt{2adab8f7\ldots}). Sharpness at $n = 108$ is verified by a mandatory SAT negative control (\nolinkurl{repro/witnesses/rigidity_n108_non_template_control.txt}, \texttt{616ef514\ldots}, satisfying all $12{,}948$ clauses with $\max|\sum|=3 < 5$ and strictly outside all $96$ templates).
+  \item \textbf{Independently desk-reviewed and computationally checked downstream consequences (explicitly outside Lean/LRAT):} Exact Python enumeration confirms all $2{,}112 + 816 = 2{,}928$ template words at $n = 109$ are pairwise distinct and $(7,5)$-avoiding, and across all $\binom{96}{2} = 4{,}560$ template pairs on length $108$, the minimum number of jointly fixed disagreements is $37 \ge 1$. By sliding-window induction, any $(7,5)$-avoiding coloring of length $n > 109$ must therefore follow a single global $(p, a, \varepsilon)$ template; formalizing that downstream induction inside Lean~4 remains future work (and our direct $4{,}160$-case proof of $N(7,5)=176$ in Section~\ref{sec:exact} does not depend on it).
 \end{enumerate}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  name=leftplot,
-  xbar,
-  width=0.47\textwidth,
-  height=6.0cm,
-  xmode=log,
-  xmin=10, xmax=20000000,
-  ymin=0.4, ymax=7.6,
-  bar width=5.0pt,
-  xlabel={\footnotesize LRAT Proof Size (KB, log scale)},
-  ytick={1,2,3,4,5,6,7},
-  yticklabels={{$f_{\mu^2}(2){=}329$},{$f_{\mathrm{AP}}(3){=}26$},{$f(1,4){=}131$},{$N(6,4){=}42$},{$f_{\mathrm{AP}}(4){=}60$},{$N(8,4){=}66$},{$N(10,4){=}102$}},
-  yticklabel style={font=\scriptsize},
-  xtick={10,1000,100000,10000000},
-  xticklabels={$10$,$10^3$,$10^5$,$10^7$},
-  xticklabel style={font=\scriptsize},
-  xmajorgrids=true,
-  grid style={dashed,gray!30},
-  legend style={at={(0.5,1.04)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
-]
-\addplot[fill=NavyAccent,draw=NavyAccent] coordinates {
-  (27.28,1) (63.47,2) (744.93,3) (1120.56,4) (27733.56,5) (38370.53,6)
-};
-\addplot[fill=TealAccent,draw=TealAccent] coordinates {
-  (25.91,1) (98.94,2) (783.92,3) (1102.97,4) (25295.05,5) (36475.08,6)
-};
-\addplot[fill=AmberAccent,draw=AmberAccent] coordinates {
-  (7312920.81,7)
-};
-\legend{Enc.\ A,Enc.\ B,256-cube}
-\end{axis}
-
-\begin{axis}[
-  at={(leftplot.east)},
-  anchor=west,
-  xshift=0.75cm,
-  xbar,
-  width=0.40\textwidth,
-  height=6.0cm,
-  xmode=log,
-  xmin=10, xmax=1000000,
-  ymin=0.4, ymax=7.6,
-  bar width=5.0pt,
-  xlabel={\footnotesize \texttt{cake\_lpr} Replay Time (ms, log scale)},
-  ytick={1,2,3,4,5,6,7},
-  yticklabels={},
-  xtick={10,100,1000,10000,100000,1000000},
-  xticklabels={$10$,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
-  xticklabel style={font=\scriptsize},
-  xmajorgrids=true,
-  grid style={dashed,gray!30},
-  legend style={at={(0.5,1.04)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
-]
-\addplot[fill=NavyAccent,draw=NavyAccent] coordinates {
-  (36.1,1) (23.8,2) (113.7,3) (63.9,4) (3107.1,5) (1973.1,6)
-};
-\addplot[fill=TealAccent,draw=TealAccent] coordinates {
-  (25.6,1) (42.5,2) (112.6,3) (64.0,4) (2648.4,5) (1870.8,6)
-};
-\addplot[fill=AmberAccent,draw=AmberAccent] coordinates {
-  (486356.0,7)
-};
-\legend{Enc.\ A,Enc.\ B,256-cube}
-\end{axis}
-\end{tikzpicture}
-\caption{Proof artifact scale across all seven certified exact thresholds in \texttt{v1.1.0}. Left: pure-RUP LRAT proof size (decimal KB, log scale). Right: HOL4/CakeML \texttt{cake\_lpr} checking time (ms, log scale; summed over all $256$ cubes for $N(10,4)=102$). Every certificate returns \texttt{s VERIFIED UNSAT}.}
-\label{fig:proofs}
-\end{figure}
-
-\section{Kernel-Verified Lower-Bound Witnesses (Nine Bounds)}
+\section{Kernel-Verified Lower-Bound Witnesses (Eight Remaining Bounds)}
 \label{sec:lower}
 
-Beyond the seven exact thresholds, \texttt{v1.1.0} ships nine additional explicit avoiding colorings establishing Track~A lower bounds $N(k, \ell) \ge L + 1$ across $\ell \in \{2, 4, 5, 6\}$ (Table~\ref{tab:lower}). Every witness is verified by two completely independent paths:
-\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Zero-dependency Python~3 checker (\texttt{repro/verify\_all.py}):} exhaustively enumerates all $k$-term arithmetic progressions in $[L]$ (count $\sum_{d=1}^{\lfloor (L-1)/(k-1)\rfloor} (L - (k-1)d)$) in exact arbitrary-precision integer arithmetic, checks the SHA-256 digest of every witness file, and executes four mandatory failing negative controls (all-ones colorings for Track~A, C1, C3, and C4, verifying rejection on every convention).
-  \item \textbf{Pure-core Lean~4.37.0 kernel reduction (\nolinkurl{repro/lean/LowerBoundCerts.lean}):} encodes each witness directly as a bit-packed closed \texttt{Nat} term (\texttt{bitSign}) and proves $\neg\,\texttt{ForcesDiscrepancyInt}\,k\,\ell\,L$ via \nolinkurl{not_forces_of_range} and \nolinkurl{checkStrideRange_sound} (including \nolinkurl{witness_N_10_4_ge_102}, now promoted to exact in Table~\ref{tab:exact}, while \nolinkurl{Erdos176CertKit.lean} verifies $N(6,4)\ge 42$ and $N(8,4)\ge 66$ over \texttt{List Bool} via \nolinkurl{checkAvoidsAP_sound}), eliminating any trust in the Python script.
-\end{enumerate}
+After promoting both $N(10,4)=102$ and $N(7,5)=176$ to Table~\ref{tab:exact}, eight Track~A lower-bound witnesses remain open on the upper side (Table~\ref{tab:lower}). Every witness is verified independently by \nolinkurl{repro/verify_all.py} (with four failing negative controls) and by pure-core \texttt{Lean~4.37.0} kernel reduction in \nolinkurl{repro/lean/LowerBoundCerts.lean} (\nolinkurl{not_forces_of_range} / \nolinkurl{checkStrideRange_sound}).
 
 \begin{table}[htbp]
 \centering
-\caption{Nine independently verified Track~A lower-bound witnesses ($N(k,\ell) \ge L + 1$) remaining open on the upper side in \texttt{v1.1.0} (after promoting $N(10,4)=102$ to Table~\ref{tab:exact}). All nine pass both \texttt{repro/verify\_all.py} and pure-core \texttt{Lean~4.37.0} kernel verification (\texttt{LowerBoundCerts.lean}, standard axioms only).}
+\caption{Eight remaining Track~A lower-bound witnesses ($N(k,\ell) \ge L + 1$) open on the upper side in \texttt{v1.2.0} (after promoting $N(10,4){=}102$ and $N(7,5){=}176$ to Table~\ref{tab:exact}). All eight pass both \nolinkurl{repro/verify_all.py} and pure-core \texttt{Lean~4.37.0} (\texttt{LowerBoundCerts.lean}, standard axioms only).}
 \label{tab:lower}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -386,33 +288,26 @@ $N(17,2) \ge 274$ & 273 & 2,193 & $1 < 2$ & \texttt{7a47d811} & \texttt{witness\
 $N(12,4)=N(12,3) \ge 145$ & 144 & 871 & $2 < 4$ & \texttt{6d6dcf91} & \texttt{witness\_N\_12\_4\_ge\_145} & Unresolved priority (0 hits); upper unverified \\
 $N(14,4)=N(14,3) \ge 209$ & 208 & 1,560 & $2 < 4$ & \texttt{05786ece} & \texttt{witness\_N\_14\_4\_ge\_209} & Unresolved priority (0 hits); period-16 block \\
 \rowcolor{RowShade}
-$N(7,5)=N(7,4) \ge 176$ & 175 & 2,465 & $3 < 5$ & \texttt{5e382e96} & \texttt{witness\_N\_7\_5\_ge\_176} & Unresolved priority (0 hits) \\
 $N(9,5)=N(9,4) \ge 154$ & 153 & 1,387 & $3 < 5$ & \texttt{e67247ce} & \texttt{witness\_N\_9\_5\_ge\_154} & Unresolved priority (0 hits) \\
-\rowcolor{RowShade}
 $N(11,5)=N(11,4) \ge 172$ & 171 & 1,377 & $3 < 5$ & \texttt{fa6449c3} & \texttt{witness\_N\_11\_5\_ge\_172} & Unresolved priority (0 hits); $p{=}17$ Legendre \\
-$N(8,6)=N(8,5) \ge 975$ & 974 & 67,276 & $4 < 6$ & \texttt{f08c735e} & \texttt{witness\_N\_8\_6\_ge\_975} & Unresolved priority (0 hits); $p{=}139$ Legendre \\
 \rowcolor{RowShade}
+$N(8,6)=N(8,5) \ge 975$ & 974 & 67,276 & $4 < 6$ & \texttt{f08c735e} & \texttt{witness\_N\_8\_6\_ge\_975} & Unresolved priority (0 hits); $p{=}139$ Legendre \\
 $N(10,6)=N(10,5) \ge 190$ & 189 & 1,890 & $4 < 6$ & \texttt{096e2530} & \texttt{witness\_N\_10\_6\_ge\_190} & Unresolved priority (0 hits); period-21 block \\
+\rowcolor{RowShade}
 $N(12,6)=N(12,5) \ge 255$ & 254 & 2,806 & $4 < 6$ & \texttt{ec43d2b9} & \texttt{witness\_N\_12\_6\_ge\_255} & Unresolved priority (0 hits); $p{=}23$ Legendre \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Structured Algebraic Witnesses.}
-Several of the longest lower bounds arise from explicit periodic or quadratic-character constructions rather than unstructured SAT search:
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Legendre-character windows:} For odd primes $p$, coloring $n \mapsto \left(\frac{n-1}{p}\right)$ on $p \nmid (n-1)$ with alternating signs $(-1)^j$ at $n = jp + 1$ ($j \ge 0$) ensures that the unique stride-$p$ $k$-AP in $[(k-1)p + 1]$ lands on $n = jp + 1$ with alternating signs (sum $0$ or $+1$), while every other stride maps onto a cyclic length-$k$ Legendre window (with at most one zero entry). Choosing $p = 139, 17, 23$ yields $N(8,6) \ge 975$ ($67,276$ $8$-APs verified in Lean~4), $N(11,5) \ge 172$, and $N(12,6) \ge 255$, respectively.
-  \item \textbf{Periodic anti-symmetric blocks:} Repeating the $16$-element anti-symmetric block $(+1)^8(-1)^8$ thirteen times yields $N(14,4) \ge 209$ (any $16$ consecutive samples of a stride-$d$ AP with $16 \nmid d$ sum to $0$, forcing every $14$-term sub-window to have $|\sum| \le 2$); similarly, nine copies of a period-$21$ motif yield $N(10,6) \ge 190$.
-\end{itemize}
-
-Figure~\ref{fig:landscape} plots the combined Track~A landscape across progression length $k$ and discrepancy parameter $\ell \in \{2, 4, 5, 6\}$, showing the van der Waerden anchors ($N(4,4)=35$, $N(5,4)=178$), our three newly certified exact $\ell=4$ thresholds ($N(6,4)=42$, $N(8,4)=66$, $N(10,4)=102$), and all nine remaining verified lower bounds.
+For odd primes $p$, coloring $n \mapsto \left(\frac{n-1}{p}\right)$ on $p \nmid (n-1)$ with alternating signs $(-1)^j$ at $n = jp + 1$ ($j \ge 0$) forces the unique stride-$p$ $k$-AP in $[(k-1)p + 1]$ to alternate signs (sum $0$ or $+1$) while mapping all other strides onto cyclic length-$k$ Legendre windows; choosing $p = 139, 17, 23$ yields $N(8,6)\ge 975$, $N(11,5)\ge 172$, and $N(12,6)\ge 255$. Repeating $(+1)^8(-1)^8$ thirteen times yields $N(14,4)\ge 209$, and nine copies of a period-$21$ motif yield $N(10,6)\ge 190$. Figure~\ref{fig:landscape} plots the updated Track~A landscape in \texttt{v1.2.0}.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
   width=0.92\textwidth,
-  height=5.8cm,
+  height=5.5cm,
   ymode=log,
   xmin=3.3, xmax=17.8,
   ymin=20, ymax=1600,
@@ -426,9 +321,9 @@ Figure~\ref{fig:landscape} plots the combined Track~A landscape across progressi
   grid style={dashed,gray!25},
   legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
 ]
-% Exact values for ell=4 (even k + odd k=5)
+% Exact values for ell=4 (incl. N(7,4)=N(7,5)=176!)
 \addplot[only marks,mark=square*,mark size=3.0pt,color=NavyAccent] coordinates {
-  (4,35) (5,178) (6,42) (8,66) (10,102)
+  (4,35) (5,178) (6,42) (7,176) (8,66) (10,102)
 };
 % Lower bounds ell=4
 \addplot[only marks,mark=triangle*,mark size=3.4pt,color=NavyAccent!70] coordinates {
@@ -436,7 +331,7 @@ Figure~\ref{fig:landscape} plots the combined Track~A landscape across progressi
 };
 % Lower bounds ell=5 (odd k)
 \addplot[only marks,mark=diamond*,mark size=3.4pt,color=TealAccent] coordinates {
-  (7,176) (9,154) (11,172)
+  (9,154) (11,172)
 };
 % Lower bounds ell=6 (even k)
 \addplot[only marks,mark=pentagon*,mark size=3.4pt,color=AmberAccent] coordinates {
@@ -447,15 +342,14 @@ Figure~\ref{fig:landscape} plots the combined Track~A landscape across progressi
   (17,274)
 };
 
-% Clean non-overlapping annotations
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:4,33) {$N(4,4){=}35$};
 \node[font=\scriptsize,NavyAccent,anchor=south] at (axis cs:5,192) {$W(2,5){=}178$};
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:6,39) {$N(6,4){=}42$};
+\node[font=\scriptsize,NavyAccent,anchor=south] at (axis cs:7,192) {$N(7,5){=}176$};
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:8,61) {$N(8,4){=}66$};
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:10,95) {$N(10,4){=}102$};
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:12,135) {$\ge 145$};
 \node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:14,193) {$\ge 209$};
-\node[font=\scriptsize,TealAccent,anchor=south] at (axis cs:7,190) {$\ge 176$};
 \node[font=\scriptsize,TealAccent,anchor=north] at (axis cs:9,144) {$\ge 154$};
 \node[font=\scriptsize,TealAccent,anchor=north] at (axis cs:11,160) {$\ge 172$};
 \node[font=\scriptsize,AmberAccent,anchor=west] at (axis cs:8.25,975) {$N(8,6)\ge 975$ ($p{=}139$)};
@@ -464,7 +358,7 @@ Figure~\ref{fig:landscape} plots the combined Track~A landscape across progressi
 \node[font=\scriptsize,CrimsonAccent,anchor=east] at (axis cs:16.75,274) {$N(17,2)\ge 274$ (known)};
 
 \legend{
-  Exact ($\ell{=}4$),
+  {Exact ($\ell{=}4,5$)},
   Verified LB ($\ell{=}4$),
   Verified LB ($\ell{=}5$),
   Verified LB ($\ell{=}6$),
@@ -472,34 +366,25 @@ Figure~\ref{fig:landscape} plots the combined Track~A landscape across progressi
 }
 \end{axis}
 \end{tikzpicture}
-\caption{Track~A finite discrepancy landscape ($N(k,\ell)$, First-UNSAT convention) in \texttt{v1.1.0}. Solid squares denote exact thresholds ($W(2,4){=}35$, $W(2,5){=}178$, and certified $N(6,4){=}42$, $N(8,4){=}66$, $N(10,4){=}102$); filled triangles, diamonds, and pentagons denote kernel-verified lower bounds; open circle marks the independently verified reproduction of $N(17,2)\ge 274$~\cite{zhang2026discrepancy}.}
+\caption{Track~A finite discrepancy landscape ($N(k,\ell)$, First-UNSAT convention) in \texttt{v1.2.0}. Solid squares denote exact thresholds ($W(2,4){=}35$, $W(2,5){=}178$, and certified $N(6,4){=}42$, $N(7,5){=}N(7,4){=}176$, $N(8,4){=}66$, $N(10,4){=}102$); filled triangles, diamonds, and pentagons denote kernel-verified lower bounds; open circle marks the reproduction of $N(17,2)\ge 274$~\cite{zhang2026discrepancy}.}
 \label{fig:landscape}
 \end{figure}
 
-\section{Reproducibility, Fail-Closed Verification, and Limitations}
+\section{Reproducibility, Release Assets, and Limitations}
 \label{sec:limits}
 
-\subsection{One-Command Independent Verification (Fail-Closed \texttt{v1.1.0})}
-The companion \texttt{repro/} directory ships zero prebuilt executables and strictly separates default witness verification from full UNSAT proof replay:
-\begin{quote}\ttfamily\footnotesize
-sha256sum -{}-strict -c SHA256SUMS\\
-(cd repro \&\& sha256sum -{}-strict -c SHA256SUMS)\\
-python3 -IB repro/verify\_all.py
-\end{quote}
-Default zero-argument invocation verifies all $16$ witness files, SHA-256 digests, and archived Lean receipts in under $0.5\,\mathrm{s}$ ($< 40\,\mathrm{MiB}$ RAM) and explicitly emits \texttt{verdict: "PASS\_WITNESS\_ONLY"} (\texttt{lrat\_replay\_performed: false}, \texttt{lrat\_pairs\_verified: 0}). Supplying \texttt{-{}-artifacts-dir}~\nolinkurl{/path/to/artifacts} and \texttt{-{}-cake-lpr}~\nolinkurl{/path/to/cake_lpr} (or \texttt{-{}-require-lrat}) runs strictly fail-closed replay: any missing, empty, or corrupted proof directory or failed \texttt{cake\_lpr} check exits~$1$ with \texttt{verdict: "FAIL"}, emitting \texttt{verdict: "PASS\_FULL\_REPLAY"} only after all $12$ dual-encoding CNF/LRAT pairs return \texttt{s VERIFIED UNSAT} and the \texttt{n10\_4\_exact} $256$-cube manifest verifies. Optional flags \texttt{-{}-lean}~\nolinkurl{/path/to/lean}~\texttt{-{}-lean-all} replay all $43$ pure-core Lean~4.37.0 theorems ($\sim 3.2\,\mathrm{s}$ core, $\sim 99.4\,\mathrm{s}$ lower-bound theorems). To streamline third-party replay, all $24$ dual-encoding CNF/LRAT files are attached to the \texttt{v1.1.0} release as \nolinkurl{doi6-v1.0.0-unsat-proofs.tar.xz} ($31.90\,\mathrm{MB}$, SHA-256 \texttt{d8ab7c77\ldots}).
+\subsection{Fail-Closed Verification and Release Assets}
+Running \texttt{python3 -IB repro/verify\_all.py} verifies all $16$ witness files, the $n{=}108$ rigidity control witness (\texttt{616ef514\ldots}), four mandatory failing negative controls, and archived Lean receipts ($49/49$ theorems) in $< 0.5\,\mathrm{s}$, explicitly emitting \nolinkurl{PASS_WITNESS_ONLY}. Passing \texttt{-{}-artifacts-dir} and \texttt{-{}-cake-lpr} (or \texttt{-{}-require-lrat}) runs fail-closed replay (\texttt{exit 1} on any missing, empty, or corrupted proof file), emitting \nolinkurl{PASS_FULL_REPLAY} only after all $12$ dual-encoding CNF/LRAT pairs return \texttt{s VERIFIED UNSAT} and all three cube/case manifests (\texttt{n10\_4\_exact}, \texttt{n7\_5\_exact}, \texttt{n109\_rigidity}) verify. Two compressed release assets accompany \texttt{v1.2.0}: \nolinkurl{doi6-v1.0.0-unsat-proofs.tar.xz} ($31.90\,\mathrm{MB}$, \texttt{d8ab7c77\ldots}) and \nolinkurl{doi6-v1.2.0-cnc-cert-manifests.tar.xz} ($0.63\,\mathrm{MB}$, \texttt{05be60e2\ldots}).
 
-\paragraph{Mandatory Negative Controls.}
-Every invocation of \texttt{repro/verify\_all.py} verifies that four invalid constant colorings (all $+1$ across Track~A, C1, C3, and C4) are strictly rejected, ensuring the witness checker cannot fail open, while fail-closed replay flags prevent empty or incomplete proof directories from passing full-replay verification.
-
-\subsection{Explicit Limitations and Open Scalability Frontier}
+\subsection{Explicit Limitations}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Unverified upper bounds for $N(12,4)$ and $N(17,2)$:} Although avoiding witnesses at lengths $144$ and $273$ are formally verified in Lean~4.37.0, exact equality at $N = 145$ and $N = 274$ is not claimed. In stratified cube-and-conquer feasibility probes, $N(17,2) = 274$ ($4,096$ sequential-split root cubes over $2,210$ $17$-APs) exhibited $28.5$--$780\,\mathrm{s}/\text{cube}$ ($134$--$369\,\mathrm{CPU\text{-}h}$ projected under sequential counters), and a $4$-shard depth-$10$ calibration of $N(12,4) = 145$ hit unresolved $60\,\mathrm{s}$ per-cube caps in its hardest stratum, triggering a pre-registered stop.
-  \item \textbf{Trusted base:} Lower bounds trust only Lean~4's kernel (independently cross-checked by Python~3). Exact upper bounds trust \texttt{cake\_lpr}'s HOL4/CakeML verification chain plus our CNF encoder implementations (two independent encoders for the first six thresholds; \texttt{shared\_totalizer}, regression-checked on $N(6,4)=42$ and $N(8,4)=66$, for $N(10,4)=102$); formal verification of the CNF encoders themselves inside Lean~4 remains future work.
-  \item \textbf{OEIS candidate sequence:} Incorporating $N(10,4) = 102$ alongside $N(4,4)=35$, $N(5,4)=178$, $N(6,4)=42$, $N(8,4)=66$, and all verified lower bounds ($k \in \{7, 9, 11, 12, 14\}$), an updated OEIS draft note for $N(k, 4)$ is included in \texttt{OEIS-DRAFT-N-K-4.txt}.
+  \item \textbf{Unverified upper bounds for $N(12,4)$ and $N(17,2)$:} Only lower bounds ($N(12,4)\ge 145$, $N(17,2)\ge 274$) are claimed; stratified feasibility probes hit unresolved per-cube timeouts ($N(12,4)$) or $134\text{--}369\,\mathrm{CPU\text{-}h}$ projections ($N(17,2)$).
+  \item \textbf{Trusted base:} Lower bounds trust only Lean~4's kernel; upper bounds and $n{=}109$ rigidity trust \texttt{cake\_lpr}'s HOL4/CakeML chain plus our CNF encoders (and Lean~4 orbit/tree soundness for $N(10,4)$, $N(7,5)$, and $n{=}109$). Downstream sliding-window consequences of Theorem~\ref{thm:rigidity} for $n > 109$ are desk-reviewed and computationally checked, not yet formalized in Lean~4.
+  \item \textbf{OEIS draft:} \texttt{OEIS-DRAFT-N-K-4.txt} records the updated sequence $N(k, 4)$ with newly certified exact term $a(7) = 176$ alongside $a(4)=35$, $a(5)=178$, $a(6)=42$, $a(8)=66$, $a(10)=102$, and verified lower bounds for $k \in \{9, 11, 12, 14\}$.
 \end{enumerate}
 
 \section{Conclusion}
-Version \texttt{1.1.0} establishes and cryptographically archives seven \texttt{cake\_lpr}-certified exact finite discrepancy thresholds ($N(6,4)=42$, $N(8,4)=66$, $N(10,4)=102$, $f_{\mathrm{AP}}(3)=26$, $f_{\mathrm{AP}}(4)=60$, $f(1,4)=131$, $f_{\mu^2}(2)=329$) and nine additional pure-core Lean~4.37.0 kernel-verified lower-bound witnesses for Erd\H{o}s Problem~\#176. By pairing explicit convention tables, fail-closed witness and LRAT replay tooling, axiom-audited Lean~4.37.0 modules with zero external dependencies, and strict separation of verification status from priority claims, this archive provides a durable, independently replayable foundation for finite discrepancy research.
+Version \texttt{1.2.0} certifies eight exact finite discrepancy thresholds ($N(6,4){=}42$, $N(8,4){=}66$, $N(10,4){=}102$, $N(7,5){=}176$, $f_{\mathrm{AP}}(3){=}26$, $f_{\mathrm{AP}}(4){=}60$, $f(1,4){=}131$, $f_{\mu^2}(2){=}329$), a separately scoped $n{=}109$ $96$-template rigidity theorem for $(7,5)$-avoiding colorings, eight additional Lean-verified lower-bound witnesses, and $49$ pure-core \texttt{Lean~4.37.0} theorems with fail-closed verification tooling.
 
 {\footnotesize
 \bibliographystyle{plain}

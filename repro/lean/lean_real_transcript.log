@@ -50,3 +50,13 @@
 'Erdos176LowerBounds.witness_N_11_5_ge_172' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos176LowerBounds.witness_N_8_6_ge_975' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos176LowerBounds.witness_N_12_6_ge_255' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module 3: N75OrbitCert.lean (sha256=2496d1e655129e4ea81516dbcf12a6f0bcbde5748d871d5d144d05a29af59a91, rc=0, 3.67s)
+'N75OrbitCert.exists_avoidsAP_even_dihedral_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N75OrbitCert.forcesDiscrepancyInt_N7_5_176_of_all_4160_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N75OrbitCert.canonical_case_count_eq_4160' does not depend on any axioms
+
+# Module 4: N109SymmCert.lean (sha256=6eae848110b3a329617479cc407e009e6a89a70ed1d70b3a31bf0363847959ca, rc=0, 4.12s)
+'N109SymmCert.exists_odd_dihedral_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N109SymmCert.n109_rigidity_of_all_2080_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N109SymmCert.canonical_case_count_eq_2080' does not depend on any axioms
