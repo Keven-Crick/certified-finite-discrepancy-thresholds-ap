@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification kit, please cite it as below."
+type: software
+title: "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Erdos Problem 176"
+  - "discrepancy theory"
+  - "arithmetic progressions"
+  - "LRAT proofs"
+  - "cake_lpr"
+  - "Lean 4"
+  - "formal verification"

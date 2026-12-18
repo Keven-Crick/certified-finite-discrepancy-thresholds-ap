@@ -1,0 +1,25 @@
+{
+  "title": "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Machine-checked finite discrepancy thresholds and lower-bound witnesses for arithmetic progressions, including Erdős Problem #176 and related homogeneous, non-homogeneous, asymmetric, and squarefree completely multiplicative discrepancy functions. Includes 6 exact thresholds certified by dual-encoding CaDiCaL 3.1.1 pure-RUP LRAT proofs checked with HOL4/CakeML cake_lpr (N(6,4)=42, N(8,4)=66, f_AP(3)=26, f_AP(4)=60, f(1,4)=131, f_{mu^2}(2)=329), 10 lower-bound avoiding witnesses checked in pure-core Lean 4.37.0 (43 verified theorems, standard axioms only, zero Mathlib) and zero-dependency Python 3, explicit convention tables, and negative controls. Exact values N(10,4)=102 and N(12,4)=145 are not claimed; N(17,2)>=274 is explicitly marked as reproducing prior work.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Erdos Problem 176",
+    "discrepancy theory",
+    "arithmetic progressions",
+    "SAT solving",
+    "LRAT proofs",
+    "cake_lpr",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

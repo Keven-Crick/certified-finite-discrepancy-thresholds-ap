@@ -1,0 +1,327 @@
+{
+  "author": "Keven Crick",
+  "entries": [
+    {
+      "archive_status": "archived",
+      "archive_subdir": "n6_4",
+      "convention": "first_unsat",
+      "dual_unsat_proofs": {
+        "seqcount": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.063937,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 8113,
+          "cnf_file": "e176_k6_l4_N42_seqcount.cnf",
+          "cnf_sha256": "829a36e522ee0c943bb4efb3345f51d15d1573b37a8fa17597c0551f90e43c9f",
+          "lrat_bytes": 1120563,
+          "lrat_file": "e176_k6_l4_N42_seqcount.lrat",
+          "lrat_sha256": "bb23ee2017a2212c5b7c780bc08da139330b1738ab54528faf74489a4678c1c8",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 4410
+        },
+        "totalizer": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.063982,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 5617,
+          "cnf_file": "e176_k6_l4_N42_totalizer.cnf",
+          "cnf_sha256": "336b65e6d597561079f60bb1668597b9ddc703fb9f777aadfa8d6334ae952e52",
+          "lrat_bytes": 1102972,
+          "lrat_file": "e176_k6_l4_N42_totalizer.lrat",
+          "lrat_sha256": "db807d5255c50b6b2dd75d5a4f369cebc567e71e8ce5e5c74be2aa3cffaed57f",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 3162
+        }
+      },
+      "exact_value": 42,
+      "id": "N_6_4",
+      "label": "N(6, 4) = N(6, 3) = 42",
+      "track": "A",
+      "unsat_N": 42,
+      "witness_N": 41,
+      "witness_file": "repro/witnesses/track_a_exact_k6_l4_N41.txt",
+      "witness_sha256": "4a2f3e121266456bf1163d8159335a9ba80e80d0eb6a641e07d880c92862b6a5"
+    },
+    {
+      "archive_status": "archived",
+      "archive_subdir": "n8_4",
+      "convention": "first_unsat",
+      "dual_unsat_proofs": {
+        "seqcount": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 1.973091,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 26785,
+          "cnf_file": "e176_k8_l4_N66_seqcount.cnf",
+          "cnf_sha256": "86b0badbf31073e11e9fe104d590d3b9b6b126e1d101596c6fa500277726eed5",
+          "lrat_bytes": 38370526,
+          "lrat_file": "e176_k8_l4_N66_seqcount.lrat",
+          "lrat_sha256": "4e03c1b8364c5dab87d45e1f4300dcc6bf532487d799899dfc533493cf8e49b2",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 14016
+        },
+        "totalizer": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 1.870835,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 17299,
+          "cnf_file": "e176_k8_l4_N66_totalizer.cnf",
+          "cnf_sha256": "59ed1950f03fd58c139039f9f96fb194c94c7267ac6faad35ab7075f49adb21b",
+          "lrat_bytes": 36475081,
+          "lrat_file": "e176_k8_l4_N66_totalizer.lrat",
+          "lrat_sha256": "eea95896af78a4f6f3fb4382e986212cab45f7ff8bf8608e508695c1345372f5",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 8994
+        }
+      },
+      "exact_value": 66,
+      "id": "N_8_4",
+      "label": "N(8, 4) = N(8, 3) = 66",
+      "track": "A",
+      "unsat_N": 66,
+      "witness_N": 65,
+      "witness_file": "repro/witnesses/track_a_exact_k8_l4_N65.txt",
+      "witness_sha256": "f7eb2181be8ccfa14a3a6d92dfc6584a3fd15a0dbc527659cea9e51ef0a195f6"
+    },
+    {
+      "archive_status": "archived",
+      "archive_subdir": "fap3",
+      "convention": "max_avoiding",
+      "dual_unsat_proofs": {
+        "automaton": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.042468,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 3181,
+          "cnf_file": "var_nonhom_ap_N27_automaton.cnf",
+          "cnf_sha256": "71ea7a4c840a06dc11db92cabde80dcbc7595b41e8ba4234ad2e13e16958298a",
+          "lrat_bytes": 98937,
+          "lrat_file": "var_nonhom_ap_N27_automaton.lrat",
+          "lrat_sha256": "49d2cb5e3038d7cd782b898a7d4a042c0c63326d4fac48a258dfacb5049947f3",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 939
+        },
+        "order": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.023767,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 2833,
+          "cnf_file": "var_nonhom_ap_N27_order.cnf",
+          "cnf_sha256": "9a28b48da325344dcdad60517f9db10d83f0929ac6e90a1c74cf81d6c33ceab9",
+          "lrat_bytes": 63472,
+          "lrat_file": "var_nonhom_ap_N27_order.lrat",
+          "lrat_sha256": "60126a425ded9519fd7c56965f2f49f4eac46a2aa4608b620c03abbb7f1a9c23",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 711
+        }
+      },
+      "exact_value": 26,
+      "id": "f_AP_3",
+      "label": "f_AP(3) = 26",
+      "track": "C1",
+      "unsat_N": 27,
+      "witness_N": 26,
+      "witness_file": "repro/witnesses/track_c_fap3_C3_N26.txt",
+      "witness_sha256": "0be0feae906d1842ffacb4c7d6506b0b08bcf70bed83e0817e037d5971c1e3e6"
+    },
+    {
+      "archive_status": "archived",
+      "archive_subdir": "fap4",
+      "convention": "max_avoiding",
+      "dual_unsat_proofs": {
+        "automaton": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 2.648351,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 17971,
+          "cnf_file": "var_nonhom_ap_N61_automaton.cnf",
+          "cnf_sha256": "29c990b3383a99076cf1c507a68e026d9123c751657911669e9bbf1a032450d7",
+          "lrat_bytes": 25295052,
+          "lrat_file": "var_nonhom_ap_N61_automaton.lrat",
+          "lrat_sha256": "dc8736c753270f96dc12db1471f193d58465919d3d963bfc0fe20a823089fad1",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 4561
+        },
+        "order": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 3.107105,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 15613,
+          "cnf_file": "var_nonhom_ap_N61_order.cnf",
+          "cnf_sha256": "df775dd8944faa0120d7b935addcae6d19d1cb61e807623d5746efafe0ca5366",
+          "lrat_bytes": 27733557,
+          "lrat_file": "var_nonhom_ap_N61_order.lrat",
+          "lrat_sha256": "5d91da324e2b4466f43689b688bb5b551e20068d1c6b2d54ce07e8ecd75ec86e",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 3661
+        }
+      },
+      "exact_value": 60,
+      "id": "f_AP_4",
+      "label": "f_AP(4) = 60",
+      "track": "C1",
+      "unsat_N": 61,
+      "witness_N": 60,
+      "witness_file": "repro/witnesses/track_c_fap4_C4_N60.txt",
+      "witness_sha256": "bc78345bd7f32e07499d046d8092e2444c8cb66c2a99053b5a01eba7a18fe8bd"
+    },
+    {
+      "archive_status": "archived",
+      "archive_subdir": "asym1_4",
+      "convention": "max_avoiding",
+      "dual_unsat_proofs": {
+        "automaton": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.112636,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 5302,
+          "cnf_file": "var_asymmetric_N132_automaton.cnf",
+          "cnf_sha256": "36e1746fc04729c7b87fb7c6e82f51682fa57ef05b1dc28d5d6512be758bfad5",
+          "lrat_bytes": 783922,
+          "lrat_file": "var_asymmetric_N132_automaton.lrat",
+          "lrat_sha256": "bff7732ced3deb930d85c95f1e4fb9953e8d0fac3860c41135beee010223a9be",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 1815
+        },
+        "order": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.113686,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 4565,
+          "cnf_file": "var_asymmetric_N132_order.cnf",
+          "cnf_sha256": "94dbb325ef0673e59ad37c0067dae8a2412a79e9326e23e5e289e8f5c4159168",
+          "lrat_bytes": 744925,
+          "lrat_file": "var_asymmetric_N132_order.lrat",
+          "lrat_sha256": "446f334c7c17db3c6188be2164ead3482ed42e3ce9a5096fa44a0e45b96da879",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 1210
+        }
+      },
+      "exact_value": 131,
+      "id": "f_asym_1_4",
+      "label": "f(1, 4) = 131",
+      "track": "C3",
+      "unsat_N": 132,
+      "witness_N": 131,
+      "witness_file": "repro/witnesses/track_c_asym_a1_b4_N131.txt",
+      "witness_sha256": "86cf110624260cf0fe4dc842bfd80123c252fa0aa3585a0378147544913aaa56"
+    },
+    {
+      "archive_status": "archived",
+      "archive_subdir": "sqfree_c2",
+      "convention": "max_avoiding",
+      "dual_unsat_proofs": {
+        "automaton": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.025554,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 6072,
+          "cnf_file": "var_sqfree_cms_N330_automaton.cnf",
+          "cnf_sha256": "534d4517ca5a3025ef2cc9e1eaa962b89d41478f841bffca7f74f9ffc022c9f5",
+          "lrat_bytes": 25907,
+          "lrat_file": "var_sqfree_cms_N330_automaton.lrat",
+          "lrat_sha256": "da36b0dd05fcca7776015500b86dc9fdd14a011f80c9efc2012c2a291b5310bc",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 1957
+        },
+        "order": {
+          "cake_lpr_flags": [
+            "--CML_HEAP_SIZE=1536",
+            "--CML_STACK_SIZE=512"
+          ],
+          "cake_lpr_rc": 0,
+          "cake_lpr_s": 0.036097,
+          "cake_lpr_verdict": "s VERIFIED UNSAT",
+          "clauses": 5071,
+          "cnf_file": "var_sqfree_cms_N330_order.cnf",
+          "cnf_sha256": "eb9eaf8a53623beadc6bdda92c9689b44eb619e2b4f829f39cf8aca06c75a5f3",
+          "lrat_bytes": 27282,
+          "lrat_file": "var_sqfree_cms_N330_order.lrat",
+          "lrat_sha256": "59f6cafc95a8b0cc97d416ee1db93c721719ffdbf2fc76c34a0bce4c45e1b68c",
+          "proof_checker": "cake_lpr (HOL4/CakeML)",
+          "solver": "cadical 3.1.1",
+          "solver_s": null,
+          "vars": 1300
+        }
+      },
+      "exact_value": 329,
+      "id": "f_sqfree_2",
+      "label": "f_{mu^2}(2) = 329",
+      "track": "C4",
+      "unsat_N": 330,
+      "witness_N": 329,
+      "witness_f_file": "repro/witnesses/track_c_sqfree_C2_N329_f.txt",
+      "witness_f_sha256": "d6376fd2c076dbe44f36b4f2b2738c00ebf1a8bde0874699ae568e7d90b47c6d",
+      "witness_file": "repro/witnesses/track_c_sqfree_C2_N329_g.txt",
+      "witness_sha256": "af648b9b333856e982f56d414e6a2a5fa48b79c72b13bdadd2021270ab0aec64"
+    }
+  ],
+  "orcid": "0009-0005-1705-5205",
+  "schema": "erdos176.exact_certifications_summary.v1.0.0"
+}

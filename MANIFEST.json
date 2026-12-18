@@ -1,0 +1,403 @@
+{
+  "author": "Keven Crick",
+  "conventions": {
+    "track_a_first_unsat": "N(k, l) is the least positive integer N such that every {+1, -1}-coloring of {1..N} contains a k-term AP with |sum| >= l. Exact value V has an avoiding witness of length V-1 and dual UNSAT proof at V. Lower bound N(k, l) >= L+1 has an avoiding witness of length L.",
+    "track_c_max_avoiding": "f_AP(C), f(a, b), and f_{mu^2}(C) denote the largest positive integer V admitting an avoiding sequence on {1..V}. Exact value V has an avoiding witness of length V and dual UNSAT proof at V+1."
+  },
+  "exact_values": [
+    {
+      "archive_subdir": "n6_4",
+      "convention": "first_unsat",
+      "exact_value": 42,
+      "id": "N_6_4",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python + Lean 4.37.0",
+      "label": "N(6, 4) = N(6, 3) = 42",
+      "lean_theorem": "DiscrepancyCertCore.witness_N_6_4_ge_42",
+      "mode": "erdos176",
+      "params": {
+        "k": 6,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 42,
+      "unsat_certificates": {
+        "seqcount": {
+          "cnf_file": "e176_k6_l4_N42_seqcount.cnf",
+          "cnf_sha256": "829a36e522ee0c943bb4efb3345f51d15d1573b37a8fa17597c0551f90e43c9f",
+          "lrat_file": "e176_k6_l4_N42_seqcount.lrat",
+          "lrat_sha256": "bb23ee2017a2212c5b7c780bc08da139330b1738ab54528faf74489a4678c1c8"
+        },
+        "totalizer": {
+          "cnf_file": "e176_k6_l4_N42_totalizer.cnf",
+          "cnf_sha256": "336b65e6d597561079f60bb1668597b9ddc703fb9f777aadfa8d6334ae952e52",
+          "lrat_file": "e176_k6_l4_N42_totalizer.lrat",
+          "lrat_sha256": "db807d5255c50b6b2dd75d5a4f369cebc567e71e8ce5e5c74be2aa3cffaed57f"
+        }
+      },
+      "witness_file": "repro/witnesses/track_a_exact_k6_l4_N41.txt",
+      "witness_length": 41,
+      "witness_sha256": "4a2f3e121266456bf1163d8159335a9ba80e80d0eb6a641e07d880c92862b6a5"
+    },
+    {
+      "archive_subdir": "n8_4",
+      "convention": "first_unsat",
+      "exact_value": 66,
+      "id": "N_8_4",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python + Lean 4.37.0",
+      "label": "N(8, 4) = N(8, 3) = 66",
+      "lean_theorem": "DiscrepancyCertCore.witness_N_8_4_ge_66",
+      "mode": "erdos176",
+      "params": {
+        "k": 8,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 66,
+      "unsat_certificates": {
+        "seqcount": {
+          "cnf_file": "e176_k8_l4_N66_seqcount.cnf",
+          "cnf_sha256": "86b0badbf31073e11e9fe104d590d3b9b6b126e1d101596c6fa500277726eed5",
+          "lrat_file": "e176_k8_l4_N66_seqcount.lrat",
+          "lrat_sha256": "4e03c1b8364c5dab87d45e1f4300dcc6bf532487d799899dfc533493cf8e49b2"
+        },
+        "totalizer": {
+          "cnf_file": "e176_k8_l4_N66_totalizer.cnf",
+          "cnf_sha256": "59ed1950f03fd58c139039f9f96fb194c94c7267ac6faad35ab7075f49adb21b",
+          "lrat_file": "e176_k8_l4_N66_totalizer.lrat",
+          "lrat_sha256": "eea95896af78a4f6f3fb4382e986212cab45f7ff8bf8608e508695c1345372f5"
+        }
+      },
+      "witness_file": "repro/witnesses/track_a_exact_k8_l4_N65.txt",
+      "witness_length": 65,
+      "witness_sha256": "f7eb2181be8ccfa14a3a6d92dfc6584a3fd15a0dbc527659cea9e51ef0a195f6"
+    },
+    {
+      "archive_subdir": "fap3",
+      "convention": "max_avoiding",
+      "exact_value": 26,
+      "id": "f_AP_3",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python",
+      "label": "f_AP(3) = 26",
+      "mode": "nonhom_ap",
+      "params": {
+        "C": 3
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 27,
+      "unsat_certificates": {
+        "automaton": {
+          "cnf_file": "var_nonhom_ap_N27_automaton.cnf",
+          "cnf_sha256": "71ea7a4c840a06dc11db92cabde80dcbc7595b41e8ba4234ad2e13e16958298a",
+          "lrat_file": "var_nonhom_ap_N27_automaton.lrat",
+          "lrat_sha256": "49d2cb5e3038d7cd782b898a7d4a042c0c63326d4fac48a258dfacb5049947f3"
+        },
+        "order": {
+          "cnf_file": "var_nonhom_ap_N27_order.cnf",
+          "cnf_sha256": "9a28b48da325344dcdad60517f9db10d83f0929ac6e90a1c74cf81d6c33ceab9",
+          "lrat_file": "var_nonhom_ap_N27_order.lrat",
+          "lrat_sha256": "60126a425ded9519fd7c56965f2f49f4eac46a2aa4608b620c03abbb7f1a9c23"
+        }
+      },
+      "witness_file": "repro/witnesses/track_c_fap3_C3_N26.txt",
+      "witness_length": 26,
+      "witness_sha256": "0be0feae906d1842ffacb4c7d6506b0b08bcf70bed83e0817e037d5971c1e3e6"
+    },
+    {
+      "archive_subdir": "fap4",
+      "convention": "max_avoiding",
+      "exact_value": 60,
+      "id": "f_AP_4",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python",
+      "label": "f_AP(4) = 60",
+      "mode": "nonhom_ap",
+      "params": {
+        "C": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 61,
+      "unsat_certificates": {
+        "automaton": {
+          "cnf_file": "var_nonhom_ap_N61_automaton.cnf",
+          "cnf_sha256": "29c990b3383a99076cf1c507a68e026d9123c751657911669e9bbf1a032450d7",
+          "lrat_file": "var_nonhom_ap_N61_automaton.lrat",
+          "lrat_sha256": "dc8736c753270f96dc12db1471f193d58465919d3d963bfc0fe20a823089fad1"
+        },
+        "order": {
+          "cnf_file": "var_nonhom_ap_N61_order.cnf",
+          "cnf_sha256": "df775dd8944faa0120d7b935addcae6d19d1cb61e807623d5746efafe0ca5366",
+          "lrat_file": "var_nonhom_ap_N61_order.lrat",
+          "lrat_sha256": "5d91da324e2b4466f43689b688bb5b551e20068d1c6b2d54ce07e8ecd75ec86e"
+        }
+      },
+      "witness_file": "repro/witnesses/track_c_fap4_C4_N60.txt",
+      "witness_length": 60,
+      "witness_sha256": "bc78345bd7f32e07499d046d8092e2444c8cb66c2a99053b5a01eba7a18fe8bd"
+    },
+    {
+      "archive_subdir": "asym1_4",
+      "convention": "max_avoiding",
+      "exact_value": 131,
+      "id": "f_asym_1_4",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python",
+      "label": "f(1, 4) = 131",
+      "mode": "asymmetric",
+      "params": {
+        "a": 1,
+        "b": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 132,
+      "unsat_certificates": {
+        "automaton": {
+          "cnf_file": "var_asymmetric_N132_automaton.cnf",
+          "cnf_sha256": "36e1746fc04729c7b87fb7c6e82f51682fa57ef05b1dc28d5d6512be758bfad5",
+          "lrat_file": "var_asymmetric_N132_automaton.lrat",
+          "lrat_sha256": "bff7732ced3deb930d85c95f1e4fb9953e8d0fac3860c41135beee010223a9be"
+        },
+        "order": {
+          "cnf_file": "var_asymmetric_N132_order.cnf",
+          "cnf_sha256": "94dbb325ef0673e59ad37c0067dae8a2412a79e9326e23e5e289e8f5c4159168",
+          "lrat_file": "var_asymmetric_N132_order.lrat",
+          "lrat_sha256": "446f334c7c17db3c6188be2164ead3482ed42e3ce9a5096fa44a0e45b96da879"
+        }
+      },
+      "witness_file": "repro/witnesses/track_c_asym_a1_b4_N131.txt",
+      "witness_length": 131,
+      "witness_sha256": "86cf110624260cf0fe4dc842bfd80123c252fa0aa3585a0378147544913aaa56"
+    },
+    {
+      "archive_subdir": "sqfree_c2",
+      "convention": "max_avoiding",
+      "exact_value": 329,
+      "id": "f_sqfree_2",
+      "independent_verification": "Dual-encoding CaDiCaL 3.1.1 LRAT + cake_lpr; Python",
+      "label": "f_{mu^2}(2) = 329",
+      "mode": "sqfree_cms",
+      "params": {
+        "C": 2,
+        "d1_only": false
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "unsat_N": 330,
+      "unsat_certificates": {
+        "automaton": {
+          "cnf_file": "var_sqfree_cms_N330_automaton.cnf",
+          "cnf_sha256": "534d4517ca5a3025ef2cc9e1eaa962b89d41478f841bffca7f74f9ffc022c9f5",
+          "lrat_file": "var_sqfree_cms_N330_automaton.lrat",
+          "lrat_sha256": "da36b0dd05fcca7776015500b86dc9fdd14a011f80c9efc2012c2a291b5310bc"
+        },
+        "order": {
+          "cnf_file": "var_sqfree_cms_N330_order.cnf",
+          "cnf_sha256": "eb9eaf8a53623beadc6bdda92c9689b44eb619e2b4f829f39cf8aca06c75a5f3",
+          "lrat_file": "var_sqfree_cms_N330_order.lrat",
+          "lrat_sha256": "59f6cafc95a8b0cc97d416ee1db93c721719ffdbf2fc76c34a0bce4c45e1b68c"
+        }
+      },
+      "witness_f_file": "repro/witnesses/track_c_sqfree_C2_N329_f.txt",
+      "witness_f_sha256": "d6376fd2c076dbe44f36b4f2b2738c00ebf1a8bde0874699ae568e7d90b47c6d",
+      "witness_file": "repro/witnesses/track_c_sqfree_C2_N329_g.txt",
+      "witness_length": 329,
+      "witness_sha256": "af648b9b333856e982f56d414e6a2a5fa48b79c72b13bdadd2021270ab0aec64"
+    }
+  ],
+  "formal_conjectures_ref": {
+    "commit": "747e8ae5",
+    "file": "FormalConjectures/ErdosProblems/176.lean",
+    "repository": "google-deepmind/formal-conjectures",
+    "sha256": "28db756abd72eb81464e7439f4e727866860f6be0976ee8f55323cbb03c814e6"
+  },
+  "lean": {
+    "core_module": {
+      "expected_theorems": 33,
+      "file": "repro/lean/Erdos176CertKit.lean",
+      "sha256": "1f18a1d0929d092d2fa2abcb85d046f0f602910b14e07ff21817becb1a8ffe66"
+    },
+    "lean_version": "4.37.0",
+    "lower_bounds_module": {
+      "expected_theorems": 10,
+      "file": "repro/lean/LowerBoundCerts.lean",
+      "sha256": "f77d537d989ac5e5e64c09e58310a35180d7360555dda3dccbd8f9b186955923"
+    },
+    "receipt_file": "repro/lean/lean_verification_receipt.json",
+    "transcript_file": "repro/lean/lean_real_transcript.log"
+  },
+  "lower_bounds": [
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_17_2",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(17, 2) >= 274",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_17_2_ge_274",
+      "lower_bound": 274,
+      "mode": "erdos176",
+      "params": {
+        "k": 17,
+        "l": 2
+      },
+      "prior_art_status": "Reproduces known (Lystad 2026-08-10; OEIS A398541; Zhang doi:10.5281/zenodo.22883862)",
+      "prior_work": "T. A. Lystad (erdosproblems.com/forum/thread/176, 2026-08-10); OEIS A398541; L. Y. Zhang (doi:10.5281/zenodo.22883862). Proof-checked upper bound remains open.",
+      "witness_file": "repro/witnesses/track_a_lb_k17_l2_N273.txt",
+      "witness_length": 273,
+      "witness_sha256": "7a47d811319f303a96852f31d48723e792a6d8c1e4a2bbfcade3eb8d146f2b92"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_10_4",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(10, 4) = N(10, 3) >= 102",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_10_4_ge_102",
+      "lower_bound": 102,
+      "mode": "erdos176",
+      "note": "Lower bound only; exact N(10, 4) = 102 is NOT claimed without independent LRAT/cake_lpr replay.",
+      "params": {
+        "k": 10,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k10_l4_N101.txt",
+      "witness_length": 101,
+      "witness_sha256": "f5b569d38797b7604b2ea6be24793c0eec6a3af4a91ea2a5dd270bbcc38e40a3"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_12_4",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(12, 4) = N(12, 3) >= 145",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_12_4_ge_145",
+      "lower_bound": 145,
+      "mode": "erdos176",
+      "note": "Lower bound only; exact N(12, 4) = 145 is NOT claimed without independent LRAT/cake_lpr replay.",
+      "params": {
+        "k": 12,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k12_l4_N144.txt",
+      "witness_length": 144,
+      "witness_sha256": "6d6dcf917648ee157d989e2cbbf94dca3193d2f5550db002f4c55183f3045c8a"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_9_5",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(9, 5) = N(9, 4) >= 154",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_9_5_ge_154",
+      "lower_bound": 154,
+      "mode": "erdos176",
+      "params": {
+        "k": 9,
+        "l": 5
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k9_l5_N153.txt",
+      "witness_length": 153,
+      "witness_sha256": "e67247cee9479b83a7c0415bf62495ae2d4df3b8234798b1d2d9cf643ed153fc"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_7_5",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(7, 5) = N(7, 4) >= 176",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_7_5_ge_176",
+      "lower_bound": 176,
+      "mode": "erdos176",
+      "params": {
+        "k": 7,
+        "l": 5
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k7_l5_N175.txt",
+      "witness_length": 175,
+      "witness_sha256": "5e382e96900726eb5fd81463b728e54498d5a426c113b3c9cdb4037b956d44dc"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_8_6",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(8, 6) = N(8, 5) >= 975",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_8_6_ge_975",
+      "lower_bound": 975,
+      "mode": "erdos176",
+      "params": {
+        "k": 8,
+        "l": 6
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k8_l6_N974.txt",
+      "witness_length": 974,
+      "witness_sha256": "f08c735e41ecc5628dc5f6ca131064d1253b252f717d0b39217cb893de7c688c"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_14_4",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(14, 4) = N(14, 3) >= 209",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_14_4_ge_209",
+      "lower_bound": 209,
+      "mode": "erdos176",
+      "params": {
+        "k": 14,
+        "l": 4
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k14_l4_N208.txt",
+      "witness_length": 208,
+      "witness_sha256": "05786ece0cb004de26072634c9c28ca510e8ed0bb23ffcb9e6a090858da7a50e"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_10_6",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(10, 6) = N(10, 5) >= 190",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_10_6_ge_190",
+      "lower_bound": 190,
+      "mode": "erdos176",
+      "params": {
+        "k": 10,
+        "l": 6
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k10_l6_N189.txt",
+      "witness_length": 189,
+      "witness_sha256": "096e2530768f7c915076fa4b6da4c6e7ef069c0668938093dcabb0151c271a27"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_11_5",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(11, 5) = N(11, 4) >= 172",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_11_5_ge_172",
+      "lower_bound": 172,
+      "mode": "erdos176",
+      "params": {
+        "k": 11,
+        "l": 5
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k11_l5_N171.txt",
+      "witness_length": 171,
+      "witness_sha256": "fa6449c37a3591479c933190e0d57e8b3565d834a9d6cde7343348cf38b508e2"
+    },
+    {
+      "convention": "first_unsat",
+      "id": "LB_N_12_6",
+      "independent_verification": "Python + Lean 4.37.0",
+      "label": "N(12, 6) = N(12, 5) >= 255",
+      "lean_theorem": "Erdos176LowerBounds.witness_N_12_6_ge_255",
+      "lower_bound": 255,
+      "mode": "erdos176",
+      "params": {
+        "k": 12,
+        "l": 6
+      },
+      "prior_art_status": "Unresolved priority \u2014 0 prior hits",
+      "witness_file": "repro/witnesses/track_a_lb_k12_l6_N254.txt",
+      "witness_length": 254,
+      "witness_sha256": "ec43d2b99dca01321d750cdf936c93afc50e07106ec797ad4e2ba8f7c0a918c8"
+    }
+  ],
+  "orcid": "0009-0005-1705-5205",
+  "schema": "erdos176.verification-kit.v1.0.0",
+  "title": "Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions",
+  "version": "1.0.0"
+}

@@ -1,0 +1,35 @@
+# OEIS Candidate Sequence Draft: N(k, 4) for Erdős Problem #176
+# Author: Keven Crick (ORCID: 0009-0005-1705-5205)
+
+NAME:
+Least m such that every {+1, -1}-coloring of {1, ..., m} contains an n-term arithmetic progression whose signed sum has absolute value >= 4.
+
+OFFSET:
+4,1
+
+CERTIFIED EXACT TERMS AND VERIFIED LOWER BOUNDS:
+a(4)  = 35   (van der Waerden anchor W(2, 4) = 35)
+a(5)  = 178  (van der Waerden anchor W(2, 5) = 178)
+a(6)  = 42   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
+a(7) >= 176  (lower bound only: Lean 4.37.0 witness; N(7, 4) = N(7, 5) by parity)
+a(8)  = 66   (exact: Lean 4.37.0 witness + dual-encoding cake_lpr LRAT UNSAT)
+a(9) >= 154  (lower bound only: Lean 4.37.0 witness; N(9, 4) = N(9, 5) by parity)
+a(10) >= 102 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
+a(11) >= 172 (lower bound only: Lean 4.37.0 witness; N(11, 4) = N(11, 5) by parity)
+a(12) >= 145 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
+a(14) >= 209 (lower bound only: Lean 4.37.0 witness; upper bound unverified)
+
+COMMENTS:
+a(n) is the quantity N(n, 4) of Erdős Problem #176 (see https://www.erdosproblems.com/176).
+By parity of a signed sum of n terms in {-1, +1}:
+- For even n, a(n) = N(n, 3) = N(n, 4), since every even-length AP has even signed sum.
+- For odd n, a(n) = N(n, 4) = N(n, 5), since every odd-length AP has odd signed sum.
+- For n = 4 and n = 5, |sum| >= 4 forces a monochromatic progression, so a(4) = W(2, 4) = 35 and a(5) = W(2, 5) = 178 (A005346).
+Each certified exact value (a(6) = 42, a(8) = 66) is backed by an avoiding witness coloring of {1, ..., a(n)-1} verified in pure-core Lean 4.37.0 (standard axioms only) and dual-encoding (sequential counter + unary totalizer) pure-RUP LRAT UNSAT proofs verified by HOL4/CakeML cake_lpr.
+
+LINKS:
+- T. F. Bloom, Erdős Problem #176, https://www.erdosproblems.com/176
+- OEIS A398541 (N(n, 2)), A005346 (van der Waerden numbers W(2, n))
+
+AUTHOR:
+Keven Crick

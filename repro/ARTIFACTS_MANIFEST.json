@@ -1,0 +1,42 @@
+{
+  "archived_bundles": {
+    "asym1_4": {
+      "var_asymmetric_N132_automaton.cnf": "36e1746fc04729c7b87fb7c6e82f51682fa57ef05b1dc28d5d6512be758bfad5",
+      "var_asymmetric_N132_automaton.lrat": "bff7732ced3deb930d85c95f1e4fb9953e8d0fac3860c41135beee010223a9be",
+      "var_asymmetric_N132_order.cnf": "94dbb325ef0673e59ad37c0067dae8a2412a79e9326e23e5e289e8f5c4159168",
+      "var_asymmetric_N132_order.lrat": "446f334c7c17db3c6188be2164ead3482ed42e3ce9a5096fa44a0e45b96da879"
+    },
+    "fap3": {
+      "var_nonhom_ap_N27_automaton.cnf": "71ea7a4c840a06dc11db92cabde80dcbc7595b41e8ba4234ad2e13e16958298a",
+      "var_nonhom_ap_N27_automaton.lrat": "49d2cb5e3038d7cd782b898a7d4a042c0c63326d4fac48a258dfacb5049947f3",
+      "var_nonhom_ap_N27_order.cnf": "9a28b48da325344dcdad60517f9db10d83f0929ac6e90a1c74cf81d6c33ceab9",
+      "var_nonhom_ap_N27_order.lrat": "60126a425ded9519fd7c56965f2f49f4eac46a2aa4608b620c03abbb7f1a9c23"
+    },
+    "fap4": {
+      "var_nonhom_ap_N61_automaton.cnf": "29c990b3383a99076cf1c507a68e026d9123c751657911669e9bbf1a032450d7",
+      "var_nonhom_ap_N61_automaton.lrat": "dc8736c753270f96dc12db1471f193d58465919d3d963bfc0fe20a823089fad1",
+      "var_nonhom_ap_N61_order.cnf": "df775dd8944faa0120d7b935addcae6d19d1cb61e807623d5746efafe0ca5366",
+      "var_nonhom_ap_N61_order.lrat": "5d91da324e2b4466f43689b688bb5b551e20068d1c6b2d54ce07e8ecd75ec86e"
+    },
+    "n6_4": {
+      "e176_k6_l4_N42_seqcount.cnf": "829a36e522ee0c943bb4efb3345f51d15d1573b37a8fa17597c0551f90e43c9f",
+      "e176_k6_l4_N42_seqcount.lrat": "bb23ee2017a2212c5b7c780bc08da139330b1738ab54528faf74489a4678c1c8",
+      "e176_k6_l4_N42_totalizer.cnf": "336b65e6d597561079f60bb1668597b9ddc703fb9f777aadfa8d6334ae952e52",
+      "e176_k6_l4_N42_totalizer.lrat": "db807d5255c50b6b2dd75d5a4f369cebc567e71e8ce5e5c74be2aa3cffaed57f"
+    },
+    "n8_4": {
+      "e176_k8_l4_N66_seqcount.cnf": "86b0badbf31073e11e9fe104d590d3b9b6b126e1d101596c6fa500277726eed5",
+      "e176_k8_l4_N66_seqcount.lrat": "4e03c1b8364c5dab87d45e1f4300dcc6bf532487d799899dfc533493cf8e49b2",
+      "e176_k8_l4_N66_totalizer.cnf": "59ed1950f03fd58c139039f9f96fb194c94c7267ac6faad35ab7075f49adb21b",
+      "e176_k8_l4_N66_totalizer.lrat": "eea95896af78a4f6f3fb4382e986212cab45f7ff8bf8608e508695c1345372f5"
+    },
+    "sqfree_c2": {
+      "var_sqfree_cms_N330_automaton.cnf": "534d4517ca5a3025ef2cc9e1eaa962b89d41478f841bffca7f74f9ffc022c9f5",
+      "var_sqfree_cms_N330_automaton.lrat": "da36b0dd05fcca7776015500b86dc9fdd14a011f80c9efc2012c2a291b5310bc",
+      "var_sqfree_cms_N330_order.cnf": "eb9eaf8a53623beadc6bdda92c9689b44eb619e2b4f829f39cf8aca06c75a5f3",
+      "var_sqfree_cms_N330_order.lrat": "59f6cafc95a8b0cc97d416ee1db93c721719ffdbf2fc76c34a0bce4c45e1b68c"
+    }
+  },
+  "note": "Large CNF and LRAT UNSAT proof files are stored outside the lightweight source bundle and verified by SHA-256 + cake_lpr when --artifacts-dir and --cake-lpr are supplied to repro/verify_all.py.",
+  "schema": "erdos176.artifacts_manifest.v1.0.0"
+}

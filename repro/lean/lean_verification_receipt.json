@@ -1,0 +1,255 @@
+{
+  "author": "Keven Crick",
+  "exit_code": 0,
+  "flags": [
+    "-j",
+    "1",
+    "-M",
+    "1536"
+  ],
+  "forbidden_tokens_in_code": [],
+  "lean_bin_sha256_reference": {
+    "aarch64": "0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735",
+    "x86_64": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490"
+  },
+  "lean_version": "4.37.0",
+  "modules": [
+    {
+      "errors_count": 0,
+      "file": "repro/lean/Erdos176CertKit.lean",
+      "sha256": "1f18a1d0929d092d2fa2abcb85d046f0f602910b14e07ff21817becb1a8ffe66",
+      "theorems_verified": 33,
+      "wall_s": 3.174,
+      "warnings_count": 0
+    },
+    {
+      "errors_count": 0,
+      "file": "repro/lean/LowerBoundCerts.lean",
+      "sha256": "f77d537d989ac5e5e64c09e58310a35180d7360555dda3dccbd8f9b186955923",
+      "theorems_verified": 10,
+      "wall_s": 99.441,
+      "warnings_count": 0
+    }
+  ],
+  "nonstandard_axioms": [],
+  "orcid": "0009-0005-1705-5205",
+  "schema": "erdos176.lean_verification_receipt.v1.0.0",
+  "standard_axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorems": {
+    "DiscrepancyCertCore.N12_4_dihedral_cert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.SplitTree.forcesDiscrepancyInt_of_dihedral_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.SplitTree.no_avoidsAP_of_all_leaves_unsat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.SplitTree.unsat_of_all_leaves_unsat": [],
+    "DiscrepancyCertCore.apSum_mod2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.apSum_parity_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.apSum_rev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.apSum_succ_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.avoidsAP_iff_maxSame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.avoidsAP_neg_pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.avoidsAP_neg_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.avoidsAP_rev_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.avoids_implies_maxSame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.checkAvoidsAP_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.checkEDP_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.cm_discrepancy_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.cm_hasDiscrepancyAtMost_of_d1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.edpSum_mod2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.edp_odd_parity_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.exists_avoidsAP_dihedral_canon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.exists_avoidsAP_with_one_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.forcesDiscrepancyInt_iff_no_avoidsAP": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.forcesDiscrepancyInt_parity_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.isSign_revFun": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.no_avoidsAP_of_no_dihedral_canon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.no_avoidsAP_of_no_one_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.satisfiesAssums_of_subset": [],
+    "DiscrepancyCertCore.witness_EDP_C1_ge_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.witness_N_3_2_ge_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.witness_N_4_4_ge_35": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.witness_N_5_2_ge_22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.witness_N_6_4_ge_42": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiscrepancyCertCore.witness_N_8_4_ge_66": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_10_4_ge_102": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_10_6_ge_190": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_11_5_ge_172": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_12_4_ge_145": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_12_6_ge_255": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_14_4_ge_209": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_17_2_ge_274": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_7_5_ge_176": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_8_6_ge_975": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos176LowerBounds.witness_N_9_5_ge_154": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorems_verified_count": 43,
+  "transcript_file": "repro/lean/lean_real_transcript.log",
+  "transcript_sha256": "ff0f9e0b15154d55570bdd6915516e264ddb2317397e29d02722a3f83bf08542",
+  "verdict": "PASS"
+}

@@ -1,0 +1,91 @@
+\begin{thebibliography}{10}
+
+\bibitem{aymone2022squarefree}
+Marco Aymone.
+\newblock The {E}rd{\H{o}}s discrepancy problem over the squarefree and
+  cubefree integers.
+\newblock {\em Mathematika}, 68(1):51--73, 2022.
+
+\bibitem{bailleux2003totalizer}
+Olivier Bailleux and Yacine Boufkhad.
+\newblock Efficient {CNF} encoding of {B}oolean cardinality constraints.
+\newblock In {\em Principles and Practice of Constraint Programming -- CP
+  2003}, volume 2833 of {\em Lecture Notes in Computer Science}, pages
+  108--122. Springer, 2003.
+
+\bibitem{biere2024cadical}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt.
+\newblock {CaDiCaL} 2.0.
+\newblock In {\em Computer Aided Verification -- CAV 2024}, volume 14681 of
+  {\em Lecture Notes in Computer Science}, pages 133--152. Springer, 2024.
+
+\bibitem{bloom2026erdos176}
+Thomas~F. Bloom.
+\newblock Erd{\H{o}}s {P}roblem \#176.
+\newblock \url{https://www.erdosproblems.com/176}, 2026.
+\newblock Accessed December 2026; includes forum thread \#176 and link to OEIS
+  A398541.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{konev2014sat}
+Boris Konev and Alexei Lisitsa.
+\newblock A {SAT} attack on the {E}rd{\H{o}}s discrepancy conjecture.
+\newblock In {\em Theory and Applications of Satisfiability Testing -- SAT
+  2014}, volume 8561 of {\em Lecture Notes in Computer Science}, pages
+  219--226. Springer, 2014.
+
+\bibitem{konev2015edp}
+Boris Konev and Alexei Lisitsa.
+\newblock Computer-aided proof of {E}rd{\H{o}}s discrepancy properties.
+\newblock {\em Artificial Intelligence}, 224:103--118, 2015.
+
+\bibitem{lebras2014edp}
+Ronan Le~Bras, Carla~P. Gomes, and Bart Selman.
+\newblock On the {E}rd{\H{o}}s discrepancy problem.
+\newblock arXiv:1407.2510 [math.CO], 2014.
+
+\bibitem{matousek1996discrepancy}
+Ji{\v{r}}{\'i} Matou{\v{s}}ek and Joel Spencer.
+\newblock Discrepancy in arithmetic progressions.
+\newblock {\em Journal of the American Mathematical Society}, 9(1):195--204,
+  1996.
+
+\bibitem{roth1964integer}
+Klaus~F. Roth.
+\newblock Remark concerning integer sequences.
+\newblock {\em Acta Arithmetica}, 9(3):257--260, 1964.
+
+\bibitem{sinz2005seqcount}
+Carsten Sinz.
+\newblock Towards an optimal {CNF} encoding of {B}oolean cardinality
+  constraints.
+\newblock In {\em Principles and Practice of Constraint Programming -- CP
+  2005}, volume 3709 of {\em Lecture Notes in Computer Science}, pages
+  827--831. Springer, 2005.
+
+\bibitem{tan2023cakelpr}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen.
+\newblock Verified propagation redundancy and compositional {UNSAT} checking in
+  {C}ake{ML}.
+\newblock {\em International Journal on Software Tools for Technology
+  Transfer}, 25(2):167--184, 2023.
+
+\bibitem{tao2016edp}
+Terence Tao.
+\newblock The {E}rd{\H{o}}s discrepancy problem.
+\newblock {\em Discrete Analysis}, 2016(1):1--29, 2016.
+
+\bibitem{zhang2026discrepancy}
+Leo~Y. Zhang.
+\newblock {DiscrepancyRecords}: a {SAT} campaign on the discrepancy-2
+  thresholds {$N(k,2)$}.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.22883862}, September
+  2026.
+
+\end{thebibliography}

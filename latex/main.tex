@@ -1,0 +1,503 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions},
+  pdfauthor={Keven Crick},
+  pdfsubject={Discrepancy Theory, Erdos Problem 176, Dual-Encoding SAT/LRAT Proofs, CakeML, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe Okabe-Ito-derived palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{B91C1C}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{TintTeal}{HTML}{F0FDFA}
+\definecolor{TintAmber}{HTML}{FFFBEB}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{SlateText}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Certified Finite Discrepancy Thresholds and Lower-Bound Witnesses for Arithmetic Progressions}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Certified Finite Discrepancy Thresholds and Lower-Bound\\[3pt]
+  Witnesses for Arithmetic Progressions}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: CC-BY-4.0}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+We present a machine-checkable collection of finite discrepancy thresholds and lower-bound witnesses for $\{-1, +1\}$-colorings along arithmetic progressions, spanning Erd\H{o}s Problem~\#176 ($N(k, \ell)$) and three closely related discrepancy functions: non-homogeneous arithmetic progression discrepancy $f_{\mathrm{AP}}(C)$, asymmetric homogeneous discrepancy $f(a, b)$, and squarefree-supported completely multiplicative discrepancy $f_{\mu^2}(C)$. Six exact finite thresholds are certified by matching avoiding colorings and dual-encoding pure-RUP LRAT unsatisfiability proofs produced by \texttt{CaDiCaL~3.1.1} and independently checked by the HOL4/CakeML verified checker \texttt{cake\_lpr}:
+\begin{gather*}
+N(6,4) = N(6,3) = 42, \qquad N(8,4) = N(8,3) = 66, \qquad f_{\mathrm{AP}}(3) = 26, \\
+f_{\mathrm{AP}}(4) = 60, \qquad f(1,4) = 131, \qquad f_{\mu^2}(2) = 329.
+\end{gather*}
+In addition, ten lower-bound witnesses for $N(k, \ell)$---including $N(10,4)\ge 102$, $N(12,4)\ge 145$, $N(14,4)\ge 209$, $N(7,5)\ge 176$, $N(9,5)\ge 154$, $N(11,5)\ge 172$, $N(8,6)\ge 975$, $N(10,6)\ge 190$, $N(12,6)\ge 255$, and an independent verification of the previously reported bound $N(17,2)\ge 274$---are checked both by a zero-dependency Python~3 evaluator with negative controls and by pure-core \texttt{Lean~4.37.0} kernel reduction ($43$ verified theorems across two modules, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only). Every result is paired with an explicit indexing convention, cryptographic SHA-256 provenance, and a strict scope boundary: exact upper bounds for $N(10,4)$, $N(12,4)$, and $N(17,2)$ are not claimed in this release, and prior-art status is reported separately from verification status throughout.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The discrepancy of $\{-1, +1\}$-colorings along arithmetic progressions is a classical theme linking Ramsey theory, combinatorial discrepancy, and multiplicative number theory~\cite{roth1964integer,matousek1996discrepancy,tao2016edp}. While asymptotic results establish that the discrepancy of $\{1, \dots, N\}$ along arithmetic progressions grows as $\Theta(N^{1/4})$~\cite{roth1964integer,matousek1996discrepancy} and that homogeneous discrepancy is unbounded for every $\pm 1$ sequence~\cite{tao2016edp}, finite threshold values remain sparse because both search spaces and refutation proofs scale rapidly with progression length and discrepancy bound.
+
+Modern SAT solving with independently verified unsatisfiability certificates has established landmark finite thresholds in discrepancy theory, beginning with Konev and Lisitsa's proof that the homogeneous discrepancy-$2$ threshold is $1160$ (unsatisfiable at $1161$)~\cite{konev2014sat,konev2015edp} and related encodings by Le~Bras, Gomes, and Selman~\cite{lebras2014edp}, and continuing with recent computational campaigns on Erd\H{o}s Problem~\#176 for discrepancy~$\ell = 2$~\cite{bloom2026erdos176,zhang2026discrepancy}. However, finite computational claims in combinatorics frequently suffer from three preventable failure modes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Off-by-one convention ambiguity:} some authors report the \emph{largest} avoiding length $V$ (max-avoiding convention), whereas Erd\H{o}s Problem~\#176 defines $N(k, \ell)$ as the \emph{least} forcing length $V$ (first-UNSAT convention).
+  \item \textbf{Single-encoder trust gap:} a formally verified UNSAT checker such as \texttt{cake\_lpr}~\cite{tan2023cakelpr} certifies that a given CNF formula is unsatisfiable, but does not by itself rule out an encoding bug in the CNF generator.
+  \item \textbf{Unverified or unseparated lower bounds:} large avoiding witnesses can easily hide edge-case indexing bugs unless checked independently by both an exact evaluator and a proof assistant kernel~\cite{moura2021lean4}.
+\end{enumerate}
+
+\noindent
+\textbf{Contributions.} This release (\texttt{v1.0.0}) addresses all three points across four discrepancy families:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Six dual-encoding certified exact thresholds (Section~\ref{sec:exact}):} $N(6,4) = N(6,3) = 42$, $N(8,4) = N(8,3) = 66$, $f_{\mathrm{AP}}(3) = 26$, $f_{\mathrm{AP}}(4) = 60$, $f(1,4) = 131$, and $f_{\mu^2}(2) = 329$. Every upper bound is certified across \emph{two structurally independent CNF encodings} (\texttt{seqcount}~\cite{sinz2005seqcount} and \texttt{totalizer}~\cite{bailleux2003totalizer} for Track~A; \texttt{order} and \texttt{automaton} for Track~C) solved with \texttt{CaDiCaL~3.1.1}~\cite{biere2024cadical} into pure-RUP LRAT proofs checked by \texttt{cake\_lpr}~\cite{tan2023cakelpr}.
+  \item \textbf{Ten kernel-verified lower-bound witnesses (Section~\ref{sec:lower}):} explicit avoiding colorings for $N(k,\ell)$ verified both by a zero-dependency Python~3 checker with four failing negative controls and by pure-core \texttt{Lean~4.37.0} kernel reduction ($43$ theorems total, zero external libraries, standard axioms only), together with a direct semantic-fidelity bridge to \texttt{FormalConjectures/ErdosProblems/176.lean} (Section~\ref{sec:lean}).
+  \item \textbf{Explicit scope, priority, and scalability honesty (Section~\ref{sec:limits}):} $N(17,2) \ge 274$ is marked \emph{Reproduces known} (crediting T.~A.~Lystad, OEIS~A398541, and L.~Y.~Zhang~\cite{zhang2026discrepancy}); exact values $N(10,4) = 102$ and $N(12,4) = 145$ are explicitly \emph{not} claimed without independent LRAT/\texttt{cake\_lpr} proof replay; and we report stratified cube-and-conquer feasibility measurements explaining why a direct sequential-split attack on $N(17,2) = 274$ is currently compute-prohibitive.
+\end{itemize}
+
+\begin{scopebox}{Scope Boundary and Prior-Art Classification}
+\small
+All results in \texttt{v1.0.0} separate \emph{verification status} from \emph{prior-art status}. Entries marked ``Unresolved priority --- 0 prior hits'' returned zero matches across dated searches of OEIS, arXiv, Zenodo, GitHub, and \texttt{erdosproblems.com/176} (including all pages of forum thread~\#176 as of December~18, 2026); absence of a search hit does not prove global priority. Exact values $N(10,4) = 102$ and $N(12,4) = 145$ are \textbf{not} claimed in this release; only their verified lower bounds ($N(10,4)\ge 102$ and $N(12,4)\ge 145$) are included.
+\end{scopebox}
+
+\section{Definitions, Indexing Conventions, and Parity Collapse}
+\label{sec:defs}
+
+Let $[N] = \{1, 2, \dots, N\}$ for $N \in \mathbb{N}_{\ge 1}$. A \emph{sign coloring} of $[N]$ is a function $f : [N] \to \{-1, +1\}$.
+
+\begin{definition}[Track~A: Erd\H{o}s Problem~\#176 --- First-UNSAT Convention]
+For integers $k \ge 1$ and $\ell \ge 1$, define $N(k, \ell)$ to be the \emph{least} integer $N \ge 1$ such that every coloring $f : [N] \to \{-1, +1\}$ contains a $k$-term arithmetic progression $a, a+d, \dots, a+(k-1)d \subseteq [N]$ (with $a \ge 1$, $d \ge 1$) satisfying
+\[
+\left|\sum_{i=0}^{k-1} f(a + id)\right| \ge \ell.
+\]
+Thus $N(k,\ell) \ge L + 1$ holds if and only if there exists an avoiding coloring of $[L]$ whose $k$-term AP sums all have absolute value strictly less than $\ell$, and $N(k,\ell) = V$ holds if and only if an avoiding witness exists at $V - 1$ while no avoiding coloring exists at $V$.
+\end{definition}
+
+\begin{definition}[Track~C: Max-Avoiding Discrepancy Thresholds]
+We consider three classical discrepancy threshold functions under the \emph{max-avoiding} convention, where $V$ denotes the \emph{largest} $N \ge 1$ admitting a valid coloring and $V + 1$ is the least unsatisfiable length:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Non-homogeneous AP discrepancy $f_{\mathrm{AP}}(C)$ (Track~C1):} largest $N$ admitting $f : [N] \to \{-1, +1\}$ such that $\left|\sum_{i=0}^{m-1} f(a + id)\right| \le C$ for every arithmetic progression $a + id \subseteq [N]$ of every length $m \ge 1$ and stride $d \ge 1$.
+  \item \textbf{Asymmetric homogeneous discrepancy $f(a, b)$ (Track~C3):} largest $N$ admitting $f : [N] \to \{-1, +1\}$ such that $-a \le \sum_{i=1}^{m} f(di) \le +b$ for all $d \ge 1$ and $m \ge 1$ with $dm \le N$.
+  \item \textbf{Squarefree-supported completely multiplicative discrepancy $f_{\mu^2}(C)$ (Track~C4~\cite{aymone2022squarefree}):} largest $N$ admitting a completely multiplicative function $g : \mathbb{N}_{\ge 1} \to \{-1, +1\}$ (i.e., $g(1)=1$ and $g(mn)=g(m)g(n)$) such that the squarefree-supported function $f(n) = \mu^2(n)\,g(n) \in \{-1, 0, +1\}$ satisfies $\left|\sum_{i=1}^{m} f(di)\right| \le C$ for all $d \ge 1, m \ge 1$ with $dm \le N$.
+\end{enumerate}
+\end{definition}
+
+Table~\ref{tab:conventions} summarizes the side-by-side correspondence between the First-UNSAT and Max-Avoiding conventions to prevent off-by-one confusion when comparing tables across the literature.
+
+\begin{table}[htbp]
+\centering
+\caption{Side-by-side indexing conventions used throughout this manuscript and verification archive.}
+\label{tab:conventions}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llXrr@{}}
+\toprule
+\textbf{Family} & \textbf{Quantity} & \textbf{Constraint on $[N]$} & \textbf{Witness Len.} & \textbf{UNSAT Len.} \\
+\midrule
+Track~A (First-UNSAT) & $N(k,\ell)$ & Every $k$-AP has $|\sum_{i=0}^{k-1} f(a+id)| < \ell$ & $V-1$ & $V$ \\
+\rowcolor{RowShade}
+Track~C1 (Max-Avoiding) & $f_{\mathrm{AP}}(C)$ & Every AP $a+id \subseteq [N]$ has $|\sum f| \le C$ & $V$ & $V+1$ \\
+Track~C3 (Max-Avoiding) & $f(a,b)$ & Every HAP $di \le N$ has $-a \le \sum f(di) \le b$ & $V$ & $V+1$ \\
+\rowcolor{RowShade}
+Track~C4 (Max-Avoiding) & $f_{\mu^2}(C)$ & Completely mult.\ $g$, $f=\mu^2 g$, $|\sum_{i=1}^m f(di)| \le C$ & $V$ & $V+1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proposition}[Parity Collapse for Track~A, Machine-Checked in Lean~4]
+\label{prop:parity}
+For every $k, \ell \ge 1$ with $k \not\equiv \ell \pmod{2}$, every $k$-term $\pm 1$ sum satisfies $\sum_{i=0}^{k-1} f(a+id) \equiv k \pmod{2}$, so $|\sum_{i=0}^{k-1} f(a+id)| \ge \ell$ is equivalent to $|\sum_{i=0}^{k-1} f(a+id)| \ge \ell + 1$. Consequently, $N(k, \ell) = N(k, \ell + 1)$.
+\end{proposition}
+\begin{proof}
+Each term $f(a+id) \in \{-1, +1\}$ is odd, so the sum of $k$ odd integers has the same parity as $k$. When $k \not\equiv \ell \pmod{2}$, the value $|\sum| = \ell$ is unattainable, leaving $|\sum| \ge \ell \iff |\sum| \ge \ell + 1$. Formally verified as \texttt{DiscrepancyCertCore.forcesDiscrepancyInt\_parity\_eq} in \texttt{repro/lean/Erdos176CertKit.lean}.
+\end{proof}
+
+\begin{remark}[Connection to van der Waerden Numbers]
+By Proposition~\ref{prop:parity}, for $k = 4$ and $\ell = 4$, $|\sum| \ge 4$ forces a monochromatic $4$-AP, so $N(4,4) = N(4,3) = W(2,4) = 35$. Similarly, for $k = 5$ and $\ell = 4$, parity forces $|\sum| \ge 5$ (a monochromatic $5$-AP), so $N(5,4) = N(5,5) = W(2,5) = 178$. For $k = 6$ and $\ell = 4$, however, a $6$-AP avoids $|\sum| \ge 4$ if and only if it has at most $4$ signs of either color (at least $2$ of each sign), yielding $N(6,4) = N(6,3) = 42 \ll W(2,6) = 1132$.
+\end{remark}
+
+\section{Formal Verification Architecture and Semantic Fidelity}
+\label{sec:lean}
+
+Every quantitative claim in this release rests on two complementary formal pipelines designed to minimize and separate the trusted computing base.
+
+\subsection{Pure-Core Lean~4.37.0 Formalization and Upstream Bridge}
+Two self-contained Lean~4 modules ship in \texttt{repro/lean/}: \texttt{Erdos176CertKit.lean} ($33$ theorems, SHA-256 \texttt{1f18a1d0\ldots}) and \texttt{LowerBoundCerts.lean} ($10$ theorems, SHA-256 \texttt{f77d537d\ldots}). Both import \emph{only} Lean~4's built-in \texttt{Init} core (zero \texttt{Mathlib}, zero third-party packages), allowing any user with stock \texttt{Lean~4.37.0} (\cite{moura2021lean4}, commit \texttt{8ace68f1}) to replay all $43$ theorems offline in $\sim 103\,\mathrm{s}$ single-threaded within $1.5\,\mathrm{GiB}$ RAM.
+
+To guarantee that our integer specification matches the community benchmark formalization of Erd\H{o}s Problem~\#176, Table~\ref{tab:bridge} maps each construct in \texttt{Erdos176CertKit.lean} directly against \nolinkurl{google-deepmind/formal-conjectures} at pinned commit \texttt{747e8ae5}, file \nolinkurl{FormalConjectures/ErdosProblems/176.lean} (SHA-256 \texttt{28db756a\ldots}), which defines:
+\begin{quote}\ttfamily\scriptsize
+def ForcesDiscrepancy (k : $\mathbb{N}$) ($\ell$ : $\mathbb{R}$) (N : $\mathbb{N}$) : Prop :=\\
+\quad $\forall$ f : $\mathbb{N}$ $\to$ $\mathbb{Z}$, ($\forall$ n, 1 $\le$ n $\to$ n $\le$ N $\to$ f n = 1 $\lor$ f n = -1) $\to$\\
+\quad\quad $\exists$ a d : $\mathbb{N}$, 0 < d $\land$ 1 $\le$ a $\land$ a + (k - 1) * d $\le$ N $\land$\\
+\quad\quad\quad $\ell$ $\le$ |((($\sum$ i $\in$ Finset.range k, f (a + i * d)) : $\mathbb{Z}$) : $\mathbb{R}$)|
+\end{quote}
+
+\begin{table}[htbp]
+\centering
+\caption{Term-by-term semantic bridge between \nolinkurl{FormalConjectures/ErdosProblems/176.lean} (\texttt{747e8ae5}) and pure-core \nolinkurl{repro/lean/Erdos176CertKit.lean} (\texttt{Init} only).}
+\label{tab:bridge}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{\texttt{FormalConjectures} (\texttt{747e8ae5})} & \textbf{\texttt{Erdos176CertKit.lean}} & \textbf{Correspondence} \\
+\midrule
+Coloring domain & \texttt{f : $\mathbb{N} \to \mathbb{Z}$}, \texttt{f n = 1 $\lor$ f n = -1} on $[1,N]$ & Identical (\texttt{IsSignOn f N}) & Exact syntactic match \\
+\rowcolor{RowShade}
+AP index range & \texttt{0 < d $\land$ 1 $\le$ a $\land$ a + (k-1)*d $\le$ N} & Identical & Exact syntactic match \\
+AP sum & \texttt{$\sum$ i $\in$ Finset.range k, f (a+i*d)} & \texttt{apSum f a d k} (recursive) & Identical finite sum \\
+\rowcolor{RowShade}
+Threshold ($\ell \in \mathbb{N}$) & \texttt{($\ell$ : $\mathbb{R}$) $\le$ |((s : $\mathbb{Z}$) : $\mathbb{R}$)|} & \texttt{(l : Int) $\le$ Int.ofNat s.natAbs} & Equivalent via $\mathbb{Z} \hookrightarrow \mathbb{R}$ \\
+Non-forcing & \texttt{$\neg$ ForcesDiscrepancy k $\ell$ N} & \texttt{$\neg$ ForcesDiscrepancyInt k l N} & Equiv.\ to $\exists f, \texttt{AvoidsAP}$ \\
+\rowcolor{RowShade}
+Dihedral \& tree & --- & \nolinkurl{exists_avoidsAP_dihedral_canon}, \nolinkurl{SplitTree.unsat_of_all_leaves_unsat} & Pure core (0 custom axioms; 2 axiom-free) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+\textbf{Axiom hygiene.} Automated \texttt{\#print axioms} auditing across all $43$ verified theorems (\nolinkurl{repro/lean/lean_verification_receipt.json}, transcript SHA-256 \texttt{ff0f9e0b\ldots}) confirms $0$ errors, $0$ warnings, $0$ \texttt{sorry}/\texttt{admit}, $0$ \texttt{native\_decide} or \nolinkurl{Lean.ofReduceBool}, and $0$ non-standard axioms: $41$ theorems depend strictly on subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, while \nolinkurl{SplitTree.unsat_of_all_leaves_unsat} and \nolinkurl{satisfiesAssums_of_subset} are completely axiom-free.
+
+\subsection{Dual-Encoding SAT/LRAT Certification with \texorpdfstring{\texttt{cake\_lpr}}{cake\_lpr}}
+For every exact upper bound (Section~\ref{sec:exact}), unsatisfiability at the forcing length is established using \emph{two structurally distinct CNF encodings} solved independently by \texttt{CaDiCaL~3.1.1}~\cite{biere2024cadical} (\texttt{-{}-lrat -{}-binary=false -{}-no-factor}) into pure-RUP LRAT proof traces, each verified end-to-end by \texttt{cake\_lpr}~\cite{tan2023cakelpr} (\texttt{s VERIFIED UNSAT}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Track~A ($N(6,4)=42$, $N(8,4)=66$):} Each $k$-term AP sum bound $\left|\sum_{i=0}^{k-1} f(a+id)\right| < \ell$ is encoded independently via (i)~Sinz's sequential counter (\texttt{seqcount}~\cite{sinz2005seqcount}) and (ii)~Bailleux--Boufkhad's unary totalizer (\texttt{totalizer}~\cite{bailleux2003totalizer}), with sign-flip symmetry breaking $f(1) = +1$ formally proved sound in Lean (\texttt{avoidsAP\_neg\_symm}).
+  \item \textbf{Track~C ($f_{\mathrm{AP}}(3)=26$, $f_{\mathrm{AP}}(4)=60$, $f(1,4)=131$, $f_{\mu^2}(2)=329$):} Running prefix-sum bounds along each progression are encoded independently via (i)~an order encoding of partial-sum intervals (\texttt{order}) and (ii)~a finite-state transition automaton tracking exact running sums (\texttt{automaton}). For Track~C4 ($f_{\mu^2}(2)$), variables correspond directly to prime values $g(p) \in \{-1,+1\}$ with composite squarefree $n = \prod p_i$ enforced via exact XOR-chain parity constraints for complete multiplicativity, and $f(n) = 0$ on non-squarefree $n$.
+\end{itemize}
+Confirming \texttt{s VERIFIED UNSAT} on two independent encodings provides defense in depth against single-encoder translation bugs while keeping every proof individually checkable by a formally verified CakeML checker.
+
+\section{Certified Exact Thresholds (Six Values)}
+\label{sec:exact}
+
+Table~\ref{tab:exact} lists all six exact thresholds certified in \texttt{v1.0.0}, pairing every avoiding witness with both independent CNF/LRAT/\texttt{cake\_lpr} refutation certificates. Every CNF and LRAT file ($24$ files across $6$ bundles) is cryptographically pinned by SHA-256 in \nolinkurl{repro/ARTIFACTS_MANIFEST.json} and \nolinkurl{repro/receipts/exact_certifications_summary.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Six certified exact finite discrepancy thresholds in \texttt{v1.0.0}. Every upper bound is certified across two independent CNF encodings (\texttt{CaDiCaL~3.1.1} pure-RUP LRAT $\to$ \texttt{cake\_lpr} \texttt{s VERIFIED UNSAT}). LRAT sizes use decimal SI units ($\mathrm{KB}{=}10^3\,\mathrm{B}$, $\mathrm{MB}{=}10^6\,\mathrm{B}$). All six entries have zero prior-art hits as of December 18, 2026 (unresolved priority).}
+\label{tab:exact}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllrrrrll@{}}
+\toprule
+\textbf{Target (Exact)} & \textbf{Conv.} & \textbf{Encoding} & \textbf{Vars} & \textbf{Clauses} & \textbf{LRAT} & \textbf{Replay} & \textbf{Witness SHA} & \textbf{LRAT SHA} \\
+\midrule
+ & First-UNSAT & \texttt{seqcount} & 4,410 & 8,113 & 1.12\,MB & 0.064\,s & & \texttt{bb23ee20} \\
+\multirow{-2}{*}{\textbf{$N(6,4){=}42$}} & ($N(6,3){=}42$) & \texttt{totalizer} & 3,162 & 5,617 & 1.10\,MB & 0.064\,s & \multirow{-2}{*}{\texttt{4a2f3e12} ($41$)} & \texttt{db807d52} \\
+\midrule
+\rowcolor{RowShade}
+ & First-UNSAT & \texttt{seqcount} & 14,016 & 26,785 & 38.37\,MB & 1.973\,s & & \texttt{4e03c1b8} \\
+\rowcolor{RowShade}
+\multirow{-2}{*}{\textbf{$N(8,4){=}66$}} & ($N(8,3){=}66$) & \texttt{totalizer} & 8,994 & 17,299 & 36.48\,MB & 1.871\,s & \multirow{-2}{*}{\texttt{f7eb2181} ($65$)} & \texttt{eea95896} \\
+\midrule
+ & Max-Avoid. & \texttt{order} & 711 & 2,833 & 63.5\,KB & 0.024\,s & & \texttt{60126a42} \\
+\multirow{-2}{*}{\textbf{$f_{\mathrm{AP}}(3){=}26$}} & (UNSAT $27$) & \texttt{automaton} & 939 & 3,181 & 98.9\,KB & 0.042\,s & \multirow{-2}{*}{\texttt{0be0feae} ($26$)} & \texttt{49d2cb5e} \\
+\midrule
+\rowcolor{RowShade}
+ & Max-Avoid. & \texttt{order} & 3,661 & 15,613 & 27.73\,MB & 3.107\,s & & \texttt{5d91da32} \\
+\rowcolor{RowShade}
+\multirow{-2}{*}{\textbf{$f_{\mathrm{AP}}(4){=}60$}} & (UNSAT $61$) & \texttt{automaton} & 4,561 & 17,971 & 25.30\,MB & 2.648\,s & \multirow{-2}{*}{\texttt{bc78345b} ($60$)} & \texttt{dc8736c7} \\
+\midrule
+ & Max-Avoid. & \texttt{order} & 1,210 & 4,565 & 744.9\,KB & 0.114\,s & & \texttt{446f334c} \\
+\multirow{-2}{*}{\textbf{$f(1,4){=}131$}} & (UNSAT $132$) & \texttt{automaton} & 1,815 & 5,302 & 783.9\,KB & 0.113\,s & \multirow{-2}{*}{\texttt{86cf1106} ($131$)} & \texttt{bff7732c} \\
+\midrule
+\rowcolor{RowShade}
+ & Max-Avoid. & \texttt{order} & 1,300 & 5,071 & 27.3\,KB & 0.036\,s & \texttt{af648b9b} ($g$) & \texttt{59f6cafc} \\
+\rowcolor{RowShade}
+\multirow{-2}{*}{\textbf{$f_{\mu^2}(2){=}329$}} & (UNSAT $330$) & \texttt{automaton} & 1,957 & 6,072 & 25.9\,KB & 0.026\,s & \texttt{d6376fd2} ($f$) & \texttt{da36b0dd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:proofs} compares the dual-encoding LRAT proof sizes and single-core \texttt{cake\_lpr} replay times across all six certified exact thresholds. Two empirical patterns stand out:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Tight cross-encoding agreement:} Across all six problems, the two independent encodings yield nearly identical LRAT proof sizes (within $1.02\times$--$1.56\times$) and replay times, confirming that refutation complexity is driven by the underlying combinatorial structure rather than an encoding artifact.
+  \item \textbf{Compact squarefree CMS refutation:} Although $f_{\mu^2}(2) = 329$ has the largest threshold $N$, complete multiplicativity collapses the free variables to primes $p \le 330$ ($66$ primes), keeping the UNSAT certificate at just $25.9$--$27.3\,\mathrm{KB}$ ($\le 0.036\,\mathrm{s}$ \texttt{cake\_lpr} replay). By contrast, unrestricted non-homogeneous $f_{\mathrm{AP}}(4) = 60$ and $N(8,4) = 66$ require $25.3$--$38.4\,\mathrm{MB}$ proofs ($1.87$--$3.11\,\mathrm{s}$ replay).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=leftplot,
+  xbar,
+  width=0.47\textwidth,
+  height=5.6cm,
+  xmode=log,
+  xmin=10, xmax=100000,
+  ymin=0.4, ymax=6.6,
+  bar width=5.5pt,
+  xlabel={\footnotesize LRAT Proof Size (KB, log scale)},
+  ytick={1,2,3,4,5,6},
+  yticklabels={{$f_{\mu^2}(2){=}329$},{$f_{\mathrm{AP}}(3){=}26$},{$f(1,4){=}131$},{$N(6,4){=}42$},{$f_{\mathrm{AP}}(4){=}60$},{$N(8,4){=}66$}},
+  yticklabel style={font=\scriptsize},
+  xtick={10,100,1000,10000,100000},
+  xticklabels={$10$,$10^2$,$10^3$,$10^4$,$10^5$},
+  xticklabel style={font=\scriptsize},
+  xmajorgrids=true,
+  grid style={dashed,gray!30},
+  legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\scriptsize,draw=none,fill=none},
+]
+\addplot[fill=NavyAccent,draw=NavyAccent] coordinates {
+  (27.28,1) (63.47,2) (744.93,3) (1120.56,4) (27733.56,5) (38370.53,6)
+};
+\addplot[fill=TealAccent,draw=TealAccent] coordinates {
+  (25.91,1) (98.94,2) (783.92,3) (1102.97,4) (25295.05,5) (36475.08,6)
+};
+\legend{Enc.\ A (\texttt{seqcount}/\texttt{order}),Enc.\ B (\texttt{totalizer}/\texttt{automaton})}
+\end{axis}
+
+\begin{axis}[
+  at={(leftplot.east)},
+  anchor=west,
+  xshift=0.75cm,
+  xbar,
+  width=0.40\textwidth,
+  height=5.6cm,
+  xmode=log,
+  xmin=10, xmax=10000,
+  ymin=0.4, ymax=6.6,
+  bar width=5.5pt,
+  xlabel={\footnotesize \texttt{cake\_lpr} Replay Time (ms, log scale)},
+  ytick={1,2,3,4,5,6},
+  yticklabels={},
+  xtick={10,100,1000,10000},
+  xticklabels={$10$,$10^2$,$10^3$,$10^4$},
+  xticklabel style={font=\scriptsize},
+  xmajorgrids=true,
+  grid style={dashed,gray!30},
+  legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\scriptsize,draw=none,fill=none},
+]
+\addplot[fill=NavyAccent,draw=NavyAccent] coordinates {
+  (36.1,1) (23.8,2) (113.7,3) (63.9,4) (3107.1,5) (1973.1,6)
+};
+\addplot[fill=TealAccent,draw=TealAccent] coordinates {
+  (25.6,1) (42.5,2) (112.6,3) (64.0,4) (2648.4,5) (1870.8,6)
+};
+\legend{Encoding A,Encoding B}
+\end{axis}
+\end{tikzpicture}
+\caption{Dual-encoding proof artifact scale across all six certified exact thresholds. Left: pure-RUP LRAT proof size (KB, log scale). Right: single-core HOL4/CakeML \texttt{cake\_lpr} verification wall time (ms, log scale). All twelve certificates return \texttt{s VERIFIED UNSAT} within $3.11\,\mathrm{s}$ and $\le 1\,\mathrm{GiB}$ RAM.}
+\label{fig:proofs}
+\end{figure}
+
+\section{Kernel-Verified Lower-Bound Witnesses (Ten Bounds)}
+\label{sec:lower}
+
+Beyond the six exact thresholds, \texttt{v1.0.0} ships ten explicit avoiding colorings establishing Track~A lower bounds $N(k, \ell) \ge L + 1$ across $\ell \in \{2, 4, 5, 6\}$ (Table~\ref{tab:lower}). Every witness is verified by two completely independent paths:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Zero-dependency Python~3 checker (\texttt{repro/verify\_all.py}):} exhaustively enumerates all $k$-term arithmetic progressions in $[L]$ (count $\sum_{d=1}^{\lfloor (L-1)/(k-1)\rfloor} (L - (k-1)d)$) in exact arbitrary-precision integer arithmetic, checks the SHA-256 digest of every witness file, and executes four mandatory failing negative controls (all-ones colorings for Track~A, C1, C3, and C4, verifying rejection on every convention).
+  \item \textbf{Pure-core Lean~4.37.0 kernel reduction (\nolinkurl{repro/lean/LowerBoundCerts.lean}):} encodes each witness directly as a bit-packed closed \texttt{Nat} term (\texttt{bitSign}) and proves $\neg\,\texttt{ForcesDiscrepancyInt}\,k\,\ell\,L$ via \nolinkurl{not_forces_of_range} and \nolinkurl{checkStrideRange_sound} (while \nolinkurl{Erdos176CertKit.lean} verifies the exact-threshold witnesses $N(6,4)\ge 42$ and $N(8,4)\ge 66$ over \texttt{List Bool} via \nolinkurl{checkAvoidsAP_sound}), eliminating any trust in the Python script.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Ten independently verified Track~A lower-bound witnesses ($N(k,\ell) \ge L + 1$) in \texttt{v1.0.0}. All ten pass both \texttt{repro/verify\_all.py} and pure-core \texttt{Lean~4.37.0} kernel verification (\texttt{LowerBoundCerts.lean}, standard axioms only).}
+\label{tab:lower}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llrrrlX@{}}
+\toprule
+\textbf{Lower Bound} & \textbf{Len.\ $L$} & \textbf{APs} & \textbf{Max $|\Sigma|$} & \textbf{Witness SHA-256} & \textbf{Lean Theorem} & \textbf{Prior-Art Status} \\
+\midrule
+$N(17,2) \ge 274$ & 273 & 2,193 & $1 < 2$ & \texttt{7a47d811} & \texttt{witness\_N\_17\_2\_ge\_274} & \textbf{Reproduces known}~\cite{bloom2026erdos176,zhang2026discrepancy} (OEIS A398541) \\
+\rowcolor{RowShade}
+$N(10,4)=N(10,3) \ge 102$ & 101 & 517 & $2 < 4$ & \texttt{f5b569d3} & \texttt{witness\_N\_10\_4\_ge\_102} & Unresolved priority (0 hits); upper unverified \\
+$N(12,4)=N(12,3) \ge 145$ & 144 & 871 & $2 < 4$ & \texttt{6d6dcf91} & \texttt{witness\_N\_12\_4\_ge\_145} & Unresolved priority (0 hits); upper unverified \\
+\rowcolor{RowShade}
+$N(14,4)=N(14,3) \ge 209$ & 208 & 1,560 & $2 < 4$ & \texttt{05786ece} & \texttt{witness\_N\_14\_4\_ge\_209} & Unresolved priority (0 hits); period-16 block \\
+$N(7,5)=N(7,4) \ge 176$ & 175 & 2,465 & $3 < 5$ & \texttt{5e382e96} & \texttt{witness\_N\_7\_5\_ge\_176} & Unresolved priority (0 hits) \\
+\rowcolor{RowShade}
+$N(9,5)=N(9,4) \ge 154$ & 153 & 1,387 & $3 < 5$ & \texttt{e67247ce} & \texttt{witness\_N\_9\_5\_ge\_154} & Unresolved priority (0 hits) \\
+$N(11,5)=N(11,4) \ge 172$ & 171 & 1,377 & $3 < 5$ & \texttt{fa6449c3} & \texttt{witness\_N\_11\_5\_ge\_172} & Unresolved priority (0 hits); $p{=}17$ Legendre \\
+\rowcolor{RowShade}
+$N(8,6)=N(8,5) \ge 975$ & 974 & 67,276 & $4 < 6$ & \texttt{f08c735e} & \texttt{witness\_N\_8\_6\_ge\_975} & Unresolved priority (0 hits); $p{=}139$ Legendre \\
+$N(10,6)=N(10,5) \ge 190$ & 189 & 1,890 & $4 < 6$ & \texttt{096e2530} & \texttt{witness\_N\_10\_6\_ge\_190} & Unresolved priority (0 hits); period-21 block \\
+\rowcolor{RowShade}
+$N(12,6)=N(12,5) \ge 255$ & 254 & 2,806 & $4 < 6$ & \texttt{ec43d2b9} & \texttt{witness\_N\_12\_6\_ge\_255} & Unresolved priority (0 hits); $p{=}23$ Legendre \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Structured Algebraic Witnesses.}
+Several of the longest lower bounds arise from explicit periodic or quadratic-character constructions rather than unstructured SAT search:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Legendre-character windows:} For odd primes $p$, coloring $n \mapsto \left(\frac{n-1}{p}\right)$ on $p \nmid (n-1)$ with alternating signs $(-1)^j$ at $n = jp + 1$ ($j \ge 0$) ensures that the unique stride-$p$ $k$-AP in $[(k-1)p + 1]$ lands on $n = jp + 1$ with alternating signs (sum $0$ or $+1$), while every other stride maps onto a cyclic length-$k$ Legendre window (with at most one zero entry). Choosing $p = 139, 17, 23$ yields $N(8,6) \ge 975$ ($67,276$ $8$-APs verified in Lean~4), $N(11,5) \ge 172$, and $N(12,6) \ge 255$, respectively.
+  \item \textbf{Periodic anti-symmetric blocks:} Repeating the $16$-element anti-symmetric block $(+1)^8(-1)^8$ thirteen times yields $N(14,4) \ge 209$ (any $16$ consecutive samples of a stride-$d$ AP with $16 \nmid d$ sum to $0$, forcing every $14$-term sub-window to have $|\sum| \le 2$); similarly, nine copies of a period-$21$ motif yield $N(10,6) \ge 190$.
+\end{itemize}
+
+Figure~\ref{fig:landscape} plots the combined Track~A landscape across progression length $k$ and discrepancy parameter $\ell \in \{2, 4, 5, 6\}$, showing the van der Waerden anchors ($N(4,4)=35$, $N(5,4)=178$), our certified exact thresholds ($N(6,4)=42$, $N(8,4)=66$), and all ten verified lower bounds.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,
+  height=5.8cm,
+  ymode=log,
+  xmin=3.3, xmax=17.8,
+  ymin=20, ymax=1600,
+  xlabel={\footnotesize Progression length $k$},
+  ylabel={\footnotesize Threshold or Verified Lower Bound $N(k,\ell)$ (log scale)},
+  xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17},
+  ytick={25,50,100,200,500,1000},
+  yticklabels={25,50,100,200,500,1000},
+  tick label style={font=\scriptsize},
+  grid=both,
+  grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
+]
+% Exact values for ell=4 (even k + odd k=5)
+\addplot[only marks,mark=square*,mark size=3.0pt,color=NavyAccent] coordinates {
+  (4,35) (5,178) (6,42) (8,66)
+};
+% Lower bounds ell=4
+\addplot[only marks,mark=triangle*,mark size=3.4pt,color=NavyAccent!70] coordinates {
+  (10,102) (12,145) (14,209)
+};
+% Lower bounds ell=5 (odd k)
+\addplot[only marks,mark=diamond*,mark size=3.4pt,color=TealAccent] coordinates {
+  (7,176) (9,154) (11,172)
+};
+% Lower bounds ell=6 (even k)
+\addplot[only marks,mark=pentagon*,mark size=3.4pt,color=AmberAccent] coordinates {
+  (8,975) (10,190) (12,255)
+};
+% Reproduces known ell=2
+\addplot[only marks,mark=o,mark size=3.2pt,line width=1.1pt,color=CrimsonAccent] coordinates {
+  (17,274)
+};
+
+% Clean non-overlapping annotations
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:4,33) {$N(4,4){=}35$};
+\node[font=\scriptsize,NavyAccent,anchor=south] at (axis cs:5,192) {$W(2,5){=}178$};
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:6,39) {$N(6,4){=}42$};
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:8,61) {$N(8,4){=}66$};
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:10,95) {$\ge 102$};
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:12,135) {$\ge 145$};
+\node[font=\scriptsize,NavyAccent,anchor=north] at (axis cs:14,193) {$\ge 209$};
+\node[font=\scriptsize,TealAccent,anchor=south] at (axis cs:7,190) {$\ge 176$};
+\node[font=\scriptsize,TealAccent,anchor=north] at (axis cs:9,144) {$\ge 154$};
+\node[font=\scriptsize,TealAccent,anchor=north] at (axis cs:11,160) {$\ge 172$};
+\node[font=\scriptsize,AmberAccent,anchor=west] at (axis cs:8.25,975) {$N(8,6)\ge 975$ ($p{=}139$)};
+\node[font=\scriptsize,AmberAccent,anchor=south] at (axis cs:10,206) {$\ge 190$};
+\node[font=\scriptsize,AmberAccent,anchor=south] at (axis cs:12,276) {$\ge 255$};
+\node[font=\scriptsize,CrimsonAccent,anchor=east] at (axis cs:16.75,274) {$N(17,2)\ge 274$ (known)};
+
+\legend{
+  Exact ($\ell{=}4$),
+  Verified LB ($\ell{=}4$),
+  Verified LB ($\ell{=}5$),
+  Verified LB ($\ell{=}6$),
+  Reproduces known ($\ell{=}2$)
+}
+\end{axis}
+\end{tikzpicture}
+\caption{Track~A finite discrepancy landscape ($N(k,\ell)$, First-UNSAT convention). Solid squares denote exact thresholds ($W(2,4){=}35$, $W(2,5){=}178$, and newly certified $N(6,4){=}42$, $N(8,4){=}66$); filled triangles, diamonds, and pentagons denote kernel-verified lower bounds; open circle marks the independently verified reproduction of $N(17,2)\ge 274$~\cite{zhang2026discrepancy}.}
+\label{fig:landscape}
+\end{figure}
+
+\section{Reproducibility, Negative Controls, and Limitations}
+\label{sec:limits}
+
+\subsection{One-Command Independent Verification}
+The companion \texttt{repro/} directory ships zero prebuilt executables and verifies every witness and SHA-256 digest in under $0.5\,\mathrm{s}$ on a single CPU core ($< 40\,\mathrm{MiB}$ RAM):
+\begin{quote}\ttfamily\footnotesize
+sha256sum -{}-strict -c SHA256SUMS\\
+(cd repro \&\& sha256sum -{}-strict -c SHA256SUMS)\\
+python3 -IB repro/verify\_all.py
+\end{quote}
+Optional flags \texttt{-{}-lean}~\nolinkurl{/path/to/lean}~\texttt{-{}-lean-all} and \texttt{-{}-artifacts-dir}~\nolinkurl{/path/to/artifacts}~\texttt{-{}-cake-lpr}~\nolinkurl{/path/to/cake_lpr} replay all $43$ pure-core Lean~4.37.0 theorems ($\sim 3.2\,\mathrm{s}$ core, $\sim 99.4\,\mathrm{s}$ all $10$ lower-bound theorems including $67,276$ $8$-APs for $N(8,6)\ge 975$) and all $12$ archived LRAT proofs ($\sim 10\,\mathrm{s}$ total across all $6$ exact bundles).
+
+\paragraph{Mandatory Negative Controls.}
+Every invocation of \texttt{repro/verify\_all.py} verifies that four invalid constant colorings (all $+1$ across Track~A, C1, C3, and C4) are strictly rejected, ensuring the checker cannot fail open.
+
+\subsection{Explicit Limitations and Open Scalability Frontier}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Unverified upper bounds for $N(10,4)$, $N(12,4)$, and $N(17,2)$:} Although avoiding witnesses at lengths $101$, $144$, and $273$ are formally verified in Lean~4.37.0, certifying exact equality at $N = 102, 145, 274$ requires complete LRAT/\texttt{cake\_lpr} refutations. In a stratified cube-and-conquer feasibility probe of $N(17,2) = 274$ ($4,096$ sequential-split root cubes over $2,210$ $17$-APs), measured solve-plus-check cost varied sharply across the cube space---from $28.5\,\mathrm{s}/\text{cube}$ in uniform-sign strata to $211$--$780\,\mathrm{s}/\text{cube}$ in balanced central strata---projecting $134$--$369\,\mathrm{CPU\text{-}h}$ under sequential-counter encodings (even though $100\%$ of completed leaves checked \texttt{s VERIFIED UNSAT}). Closing such instances cleanly will likely require tighter shared-totalizer encodings, lookahead cubing, and dihedral symmetry breaking (whose soundness is already formally proved in \texttt{Erdos176CertKit.lean}).
+  \item \textbf{Trusted base:} Lower bounds trust only Lean~4's kernel (independently cross-checked by Python~3). Exact upper bounds trust \texttt{cake\_lpr}'s HOL4/CakeML verification chain plus our two independent CNF encoder implementations for each problem family; formal verification of the CNF encoders themselves inside Lean~4 remains future work.
+  \item \textbf{OEIS candidate sequence:} Based on $N(4,4) = 35$, $N(5,4) = 178$, $N(6,4) = 42$, $N(8,4) = 66$, and the lower bounds for $k \in \{10, 12, 14\}$, a clean OEIS draft note for the sequence $N(k, 4)$ is included in \texttt{OEIS-DRAFT-N-K-4.txt}.
+\end{enumerate}
+
+\section{Conclusion}
+We have established and cryptographically archived six dual-encoding exact finite discrepancy thresholds ($N(6,4)=42$, $N(8,4)=66$, $f_{\mathrm{AP}}(3)=26$, $f_{\mathrm{AP}}(4)=60$, $f(1,4)=131$, $f_{\mu^2}(2)=329$) and ten pure-core Lean~4.37.0 kernel-verified lower-bound witnesses for Erd\H{o}s Problem~\#176. By pairing explicit convention tables, dual independent SAT encodings checked by \texttt{cake\_lpr}, axiom-audited Lean~4.37.0 modules with zero external dependencies, and strict separation of verification status from priority claims, the \texttt{v1.0.0} archive provides a durable, independently replayable foundation for further finite discrepancy work.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,52 @@
+# Lean 4.37.0 Kernel Verification Transcript (-j 1 -M 1536)
+# Author: Keven Crick
+# Module 1: Erdos176CertKit.lean (sha256=1f18a1d0929d092d2fa2abcb85d046f0f602910b14e07ff21817becb1a8ffe66, rc=0, 3.64s)
+'DiscrepancyCertCore.forcesDiscrepancyInt_iff_no_avoidsAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.forcesDiscrepancyInt_parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_N_6_4_ge_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_N_8_4_ge_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.avoidsAP_neg_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.isSign_revFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.apSum_succ_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.apSum_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.avoidsAP_rev_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.exists_avoidsAP_dihedral_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.no_avoidsAP_of_no_dihedral_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.SplitTree.forcesDiscrepancyInt_of_dihedral_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscrepancyCertCore.N12_4_dihedral_cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.edpSum_mod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.edp_odd_parity_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.cm_discrepancy_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.cm_hasDiscrepancyAtMost_of_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.checkEDP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.apSum_mod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.apSum_parity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.checkAvoidsAP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.avoids_implies_maxSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.avoidsAP_iff_maxSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_N_3_2_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_N_5_2_ge_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_N_4_4_ge_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.witness_EDP_C1_ge_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.avoidsAP_neg_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.exists_avoidsAP_with_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.no_avoidsAP_of_no_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscrepancyCertCore.satisfiesAssums_of_subset' does not depend on any axioms
+'DiscrepancyCertCore.SplitTree.unsat_of_all_leaves_unsat' does not depend on any axioms
+'DiscrepancyCertCore.SplitTree.no_avoidsAP_of_all_leaves_unsat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+# Module 2: LowerBoundCerts.lean (sha256=f77d537d989ac5e5e64c09e58310a35180d7360555dda3dccbd8f9b186955923, rc=0, 101.82s)
+'Erdos176LowerBounds.witness_N_17_2_ge_274' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_10_4_ge_102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_12_4_ge_145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_9_5_ge_154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_7_5_ge_176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_14_4_ge_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_10_6_ge_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_11_5_ge_172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_8_6_ge_975' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos176LowerBounds.witness_N_12_6_ge_255' depends on axioms: [propext, Classical.choice, Quot.sound]
