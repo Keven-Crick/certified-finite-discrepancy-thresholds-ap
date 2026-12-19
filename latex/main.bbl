@@ -33,6 +33,13 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
   Notes in Computer Science}, pages 625--635. Springer, 2021.
 
+\bibitem{goss2026parity}
+Matthew~J. Goss, Jr.
+\newblock The parity collapse and finite entropy profiles: Exact small cases
+  for {Erd\H{o}s}'s discrepancy problem.
+\newblock Zenodo, v4.1, \url{https://doi.org/10.5281/zenodo.21430486} (concept
+  \url{https://doi.org/10.5281/zenodo.20763837}), July 2026.
+
 \bibitem{konev2014sat}
 Boris Konev and Alexei Lisitsa.
 \newblock A {SAT} attack on the {E}rd{\H{o}}s discrepancy conjecture.
@@ -49,6 +56,20 @@ Boris Konev and Alexei Lisitsa.
 Ronan Le~Bras, Carla~P. Gomes, and Bart Selman.
 \newblock On the {E}rd{\H{o}}s discrepancy problem.
 \newblock arXiv:1407.2510 [math.CO], 2014.
+
+\bibitem{lystad2026drat}
+T.~Alexander Lystad.
+\newblock {Erd\H{o}s} problem 176: exact small values of the discrepancy
+  threshold {$N(k,2)$} with machine-checkable {DRAT} certificates.
+\newblock Zenodo, v1.0 \url{https://doi.org/10.5281/zenodo.21739847}, v1.1
+  \url{https://doi.org/10.5281/zenodo.21756090}, v1.2
+  \url{https://doi.org/10.5281/zenodo.21761884}, August 2026.
+
+\bibitem{oeisA398541}
+T.~Alexander Lystad.
+\newblock {OEIS} {A398541}.
+\newblock \url{https://oeis.org/A398541}, 2026.
+\newblock Entry created August 2026; a(16), a(17) from L.~Y.~Zhang.
 
 \bibitem{matousek1996discrepancy}
 Ji{\v{r}}{\'i} Matou{\v{s}}ek and Joel Spencer.

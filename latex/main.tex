@@ -160,6 +160,10 @@ Track~C4 (Max-Avoiding) & $f_{\mu^2}(C)$ & Completely mult.\ $g$, $f=\mu^2 g$, $
 Whenever $k \not\equiv \ell \pmod{2}$, every $k$-term $\pm 1$ sum satisfies $\sum_{i=0}^{k-1} f(a+id) \equiv k \pmod{2}$, so $|\sum| \ge \ell \iff |\sum| \ge \ell + 1$ and $N(k, \ell) = N(k, \ell + 1)$. Verified as \nolinkurl{DiscrepancyCertCore.forcesDiscrepancyInt_parity_eq}.
 \end{proposition}
 
+\begin{remark}[Attribution of the Parity Argument]
+The parity collapse of Proposition~\ref{prop:parity} generalizes the parity argument of M.~J.~Goss, Jr.~\cite{goss2026parity} (Zenodo, July 2026), who used it for even $k$ to reduce $N(k,2)$ to Spencer's $N(k,1)$ and introduced the name ``The Parity Collapse''; Goss also determined $N(k,2)$ for odd $k \le 11$. The sequence $N(k,2)$ is OEIS A398541~\cite{oeisA398541} (T.~A.~Lystad, with standalone DRAT-certificate records~\cite{lystad2026drat}), extended by Zhang~\cite{zhang2026discrepancy}. Contemporaneous Lean work \emph{claims} asymptotic forcing bounds on $N(k,2)$ (``AItoBit'', Palomar record \texttt{PALOMAR-2026-12-12-000047}; H.~Tu, \texttt{github.com/thpvz1437/erdos-176-quadratic-discrepancy}); these concern growth rates, not the finite exact values certified here, and we have not verified them. Erd\H{o}s Problem~\#176 remains open; part~1 has a claimed, unverified negative answer on \texttt{erdosproblems.com/176}, which concerns asymptotics and does not affect the finite exact values in this paper.
+\end{remark}
+
 \section{Formal Verification Architecture and Semantic Fidelity}
 \label{sec:lean}
 

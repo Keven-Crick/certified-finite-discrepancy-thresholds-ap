@@ -10,6 +10,18 @@
 
 ---
 
+## Attribution and Related Work
+
+- **Parity Collapse:** Proposition 3 (*Parity Collapse*) generalizes the parity argument of M. J. Goss, Jr. ([`doi:10.5281/zenodo.21430486`](https://doi.org/10.5281/zenodo.21430486) [v4.1] / Concept [`20763837`](https://doi.org/10.5281/zenodo.20763837), July 2026), who used it for even `k` to reduce `N(k,2)` to Spencer's `N(k,1)` and introduced the name *"The Parity Collapse"*; Goss also determined `N(k,2)` for odd `k <= 11`.
+- **`N(k,2)` sequence:** OEIS [`A398541`](https://oeis.org/A398541) (T. A. Lystad, with standalone DRAT-certificate records [`doi:10.5281/zenodo.21739847`](https://doi.org/10.5281/zenodo.21739847), [`21756090`](https://doi.org/10.5281/zenodo.21756090), [`21761884`](https://doi.org/10.5281/zenodo.21761884)), extended by Zhang ([`doi:10.5281/zenodo.22883862`](https://doi.org/10.5281/zenodo.22883862)).
+- **Claimed asymptotic work (not verified here):** contemporaneous Lean work *claims* asymptotic forcing bounds on `N(k,2)` (`AItoBit`, Palomar record `PALOMAR-2026-12-12-000047`; H. Tu, `github.com/thpvz1437/erdos-176-quadratic-discrepancy`); these concern growth rates, not the finite exact values certified here.
+- **Status of Erdős #176:** open. Part 1 has a claimed, unverified negative answer on [`erdosproblems.com/176`](https://www.erdosproblems.com/176), which concerns asymptotics and does not affect the finite exact values here.
+- **Manifest hashes:** the CnC manifest hash prefixes in Section 2A match the shipped `MANIFEST.json` / `repro/ARTIFACTS_MANIFEST.json`.
+
+Priority is unassessed.
+
+---
+
 ## 1. Side-by-Side Convention Table
 
 | Convention Family | Quantity | Definition | Witness Length | First UNSAT Size | Relationship |
